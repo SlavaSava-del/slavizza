@@ -14,7 +14,4 @@ export { SearchInput } from "./search-input";
 export { PizzaImage } from "./pizza-image";
 export { GroupVariants } from "./group-variants";
 export { HomeContent } from "./home-content";
-export { CartButton } from "./drawer/cart-button";
-export { CartDrawer } from "./drawer/cart-drawer";
 export * from "./modals";
-export * from "./drawer";
