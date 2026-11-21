@@ -1,4 +1,4 @@
-import clsx from "clsx";
+import { cn } from "@/shared/lib/utils";
 import React from "react";
 
 type TitleSize = "xs" | "base" | "sm" | "md" | "lg" | "xl" | "2xl";
@@ -32,7 +32,7 @@ export const Title = ({ text, size = "sm", className }: TitleProps) => {
 
   return React.createElement(
     mapTagBySize[size],
-    { className: clsx(mapClassNameBySize[size], className) },
+    { className: cn(mapClassNameBySize[size], className) },
     text,
   );
 };
