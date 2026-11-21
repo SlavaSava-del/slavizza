@@ -1,0 +1,5 @@
+allowBuilds:
+  bcrypt: false
+  bufferutil: true
+  esbuild: true
+  unrs-resolver: true
