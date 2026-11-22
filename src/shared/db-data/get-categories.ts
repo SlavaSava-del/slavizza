@@ -1,9 +1,9 @@
 import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
-import { db } from "../lib/db";
-import { categories } from "../lib/db/schema";
-import { Categories } from "../lib/db/types";
+import { db } from "../db";
+import { categories } from "../db/schema";
+import type { Categories } from "../db/types";
 
 export const getCategories = async (): Promise<Categories[]> => {
   "use cache";

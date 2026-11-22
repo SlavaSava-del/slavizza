@@ -12,7 +12,7 @@
     "drizzle:generate": "drizzle-kit generate",
     "drizzle:migrate": "drizzle-kit migrate",
     "drizzle:studio": "drizzle-kit studio",
-    "drizzle:seed": "tsx src/shared/lib/db/seed.ts"
+    "drizzle:seed": "tsx src/shared/db/seed.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

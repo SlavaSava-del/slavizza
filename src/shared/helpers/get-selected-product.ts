@@ -1,4 +1,4 @@
-import { Product } from "../components/shared/modals/choose-product-modal";
+import type { Product } from "../components/shared/modals/choose-product-modal";
 
 export const getSelectedProduct = (
   product: Product[],

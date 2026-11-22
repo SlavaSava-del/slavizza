@@ -1,9 +1,9 @@
 import "server-only";
 
 import { eq } from "drizzle-orm";
-import { Product } from "../components/shared/modals/choose-product-modal";
-import { db } from "../lib/db";
-import { products, productVariants } from "../lib/db/schema";
+import type { Product } from "../components/shared/modals/choose-product-modal";
+import { db } from "../db";
+import { products, productVariants } from "../db/schema";
 import { cacheLife, cacheTag } from "next/cache";
 
 export const getProductVariantsAndDefault = async (

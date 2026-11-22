@@ -1,10 +1,10 @@
 import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
-import { db } from "../lib/db";
-import { products, productVariants } from "../lib/db/schema";
+import { db } from "../db";
+import { products, productVariants } from "../db/schema";
 import { count, eq, getColumns, min } from "drizzle-orm";
-import { ProductsForCard } from "../components/shared/products-group-list";
+import type { ProductsForCard } from "../components/shared/products-group-list";
 
 export const getProducts = async (): Promise<ProductsForCard[]> => {
   "use cache";

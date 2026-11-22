@@ -1,4 +1,4 @@
-import { Products } from "../lib/db/types";
+import { Products } from "../db/types";
 import { Routes } from "./routes";
 
 export const search = async (query: string): Promise<Products[]> => {

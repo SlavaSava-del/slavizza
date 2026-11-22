@@ -6,7 +6,7 @@ import { ProductCard } from "./product-card";
 import { useEffect, useRef } from "react";
 import { setActiveCategoryId } from "@/shared/store/category";
 import { cn } from "cn";
-import { Products } from "@/shared/lib/db/types";
+import type { Products } from "@/shared/db/types";
 
 export type ProductsForCard = Products & {
   price: number | null;

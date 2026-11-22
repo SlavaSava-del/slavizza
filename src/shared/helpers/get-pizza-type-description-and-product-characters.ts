@@ -1,4 +1,4 @@
-import { ProductVariants } from "../lib/db/types";
+import type { ProductVariants } from "../db/types";
 
 export function getPizzaTypeDescriptionAndProductCharacters(
   item: ProductVariants,

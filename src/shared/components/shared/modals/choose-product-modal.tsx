@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { PizzaImage } from "../pizza-image";
 import { GroupVariants, Variant } from "../group-variants";
-import { Ingredients, Products, ProductVariants } from "@/shared/lib/db/types";
+import type { Ingredients, Products, ProductVariants } from "@/shared/db/types";
 import { cn } from "cn";
 import {
   getPizzaTypeDescriptionAndProductCharacters,

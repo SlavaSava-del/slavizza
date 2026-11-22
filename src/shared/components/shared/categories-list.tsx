@@ -1,6 +1,6 @@
 "use client";
 
-import { Categories } from "@/shared/lib/db/types";
+import type { Categories } from "@/shared/db/types";
 import { useGetActiveId } from "@/shared/store/category";
 import { cn } from "cn";
 

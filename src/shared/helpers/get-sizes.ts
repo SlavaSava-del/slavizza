@@ -1,5 +1,5 @@
-import { Variant } from "../components/shared/group-variants";
-import { Product } from "../components/shared/modals/choose-product-modal";
+import type { Variant } from "../components/shared/group-variants";
+import type { Product } from "../components/shared/modals/choose-product-modal";
 
 export function getSizesProduct(product: Product[]): Variant[] {
   return [
