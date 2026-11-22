@@ -2,18 +2,20 @@
 
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { GroupVariants, Variant } from "../group-variants";
 import type { Ingredients } from "@/shared/db/types";
-import { cn } from "cn";
-import { getSelectedProduct, getSizesProduct } from "@/shared/helpers";
+import { cn } from "@/shared/lib/utils";
 import { AdditionalIngredient } from "./additional-ingredient";
-import { useModal } from "@/shared/hooks/use-modal";
-import { Button, Title } from "@/shared/ui";
+import { Button, Title, VariantOption, VariantSelector } from "@/shared/ui";
 import {
   formatProductVariantDetails,
   PizzaImage,
   type ProductWithVariant,
 } from "@/entities/product";
+import {
+  getProductSizeOptions,
+  getSelectedProductVariant,
+  useProductConfiguration,
+} from "@/features/product-configurator";
 
 interface ChooseProductModalProps {
   product: ProductWithVariant[];
@@ -30,8 +32,14 @@ export function ChooseProductModal({
   defaultVariant,
   className,
 }: ChooseProductModalProps) {
-  const { size, setSize, type, setType, selectedIngredients, onAddIngredient } =
-    useModal(defaultVariant);
+  const {
+    size,
+    setSize,
+    pizzaType,
+    setPizzaType,
+    selectedIngredientIds,
+    toggleIngredient,
+  } = useProductConfiguration(defaultVariant);
 
   function handleChangeSize(value: number) {
     const availableTypes = product
@@ -40,18 +48,18 @@ export function ChooseProductModal({
 
     setSize(value);
 
-    if (type && !availableTypes.includes(type)) {
-      setType(availableTypes[0] ?? null);
+    if (pizzaType && !availableTypes.includes(pizzaType)) {
+      setPizzaType(availableTypes[0] ?? null);
     }
   }
 
-  const sizes = getSizesProduct(product);
-  const selectedProduct = getSelectedProduct(product, size, type);
+  const sizes = getProductSizeOptions(product);
+  const selectedProduct = getSelectedProductVariant(product, size, pizzaType);
   const availablePizzaTypes = product
     .filter((item) => item.product_variants.size === size)
     .map((item) => item.product_variants.pizzaType);
 
-  const pizzaTypes: Variant[] = [
+  const pizzaTypes: VariantOption[] = [
     { name: "Традиционное", value: 1 },
     { name: "Тонкое", value: 2 },
   ].map((item) => ({
@@ -68,7 +76,7 @@ export function ChooseProductModal({
     selectedProductVariants.price +
     ingredients.reduce(
       (acc, item) =>
-        selectedIngredients.has(item.id) ? acc + item.price : acc,
+        selectedIngredientIds.has(item.id) ? acc + item.price : acc,
       0,
     );
 
@@ -79,7 +87,7 @@ export function ChooseProductModal({
         className,
       )}
     >
-      {type !== null ? (
+      {pizzaType !== null ? (
         <PizzaImage
           imageUrl={selectedProductVariants.imageUrl}
           size={size}
@@ -112,17 +120,17 @@ export function ChooseProductModal({
           </p>
 
           <div className="flex flex-col gap-2 mb-4">
-            <GroupVariants
-              onClick={(value) => handleChangeSize(value)}
+            <VariantSelector
+              onChange={(value) => handleChangeSize(value)}
               items={sizes}
               selectedValue={size}
             />
 
-            {type !== null && (
-              <GroupVariants
+            {pizzaType !== null && (
+              <VariantSelector
                 items={pizzaTypes}
-                selectedValue={+type}
-                onClick={(value) => setType(String(value))}
+                selectedValue={Number(pizzaType)}
+                onChange={(value) => setPizzaType(String(value))}
               />
             )}
           </div>
@@ -143,8 +151,8 @@ export function ChooseProductModal({
                       name={item.name}
                       price={item.price}
                       imageUrl={item.imageUrl}
-                      onClick={() => onAddIngredient(item.id)}
-                      active={selectedIngredients.has(item.id)}
+                      onClick={() => toggleIngredient(item.id)}
+                      active={selectedIngredientIds.has(item.id)}
                     />
                   ))}
                 </div>

@@ -5,19 +5,22 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSet } from "react-use";
 
-export function useModal(defaultVariant: ProductWithVariant) {
+export function useProductConfiguration(defaultVariant: ProductWithVariant) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
+  const defaultSize = defaultVariant.product_variants.size;
+  const defaultPizzaType = defaultVariant.product_variants.pizzaType;
+
   const [size, setSize] = useState(
-    Number(searchParams.get("size")) || defaultVariant.product_variants.size,
+    Number(searchParams.get("size")) || defaultSize,
   );
-  const [type, setType] = useState(
-    searchParams.get("type") || defaultVariant.product_variants.pizzaType,
+  const [pizzaType, setPizzaType] = useState(
+    searchParams.get("type") || defaultPizzaType,
   );
 
-  const [selectedIngredients, { toggle: onAddIngredient }] = useSet(
+  const [selectedIngredientIds, { toggle: toggleIngredient }] = useSet(
     new Set<number>(
       searchParams.has("ingredients")
         ? searchParams.get("ingredients")?.split(",").map(Number)
@@ -28,24 +31,23 @@ export function useModal(defaultVariant: ProductWithVariant) {
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
 
-    if (size !== defaultVariant.product_variants.size) {
+    if (size !== defaultSize) {
       params.set("size", String(size));
     } else {
       params.delete("size");
     }
 
     if (
-      type !== null &&
-      (size !== defaultVariant.product_variants.size ||
-        type !== defaultVariant.product_variants.pizzaType)
+      pizzaType !== null &&
+      (size !== defaultSize || pizzaType !== defaultPizzaType)
     ) {
-      params.set("type", type);
+      params.set("type", pizzaType);
     } else {
       params.delete("type");
     }
 
-    if (selectedIngredients.size > 0) {
-      params.set("ingredients", [...selectedIngredients].join(","));
+    if (selectedIngredientIds.size > 0) {
+      params.set("ingredients", [...selectedIngredientIds].join(","));
     } else {
       params.delete("ingredients");
     }
@@ -58,14 +60,23 @@ export function useModal(defaultVariant: ProductWithVariant) {
         scroll: false,
       });
     }
-  }, [size, type, selectedIngredients, searchParams, router, pathname]);
+  }, [
+    size,
+    pizzaType,
+    selectedIngredientIds,
+    searchParams,
+    router,
+    pathname,
+    defaultPizzaType,
+    defaultSize,
+  ]);
 
   return {
     size,
     setSize,
-    type,
-    setType,
-    selectedIngredients,
-    onAddIngredient,
+    pizzaType,
+    setPizzaType,
+    selectedIngredientIds,
+    toggleIngredient,
   };
 }

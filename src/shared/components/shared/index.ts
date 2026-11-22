@@ -9,6 +9,5 @@ export { RangeSlider } from "./range-slider";
 export { CheckboxFiltersGroup } from "./checkbox-filters-group";
 export { ProductsGroupList } from "./products-group-list";
 export { SearchInput } from "./search-input";
-export { GroupVariants } from "./group-variants";
 export { HomeContent } from "./home-content";
 export * from "./modals";

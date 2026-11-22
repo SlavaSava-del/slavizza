@@ -7,3 +7,4 @@ export { Select } from "./select";
 export { Skeleton } from "./skeleton";
 export { Slider } from "./slider";
 export { Title } from "./title";
+export { VariantSelector, type VariantOption } from "./variant-selector";

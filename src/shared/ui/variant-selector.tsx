@@ -1,26 +1,26 @@
 "use client";
 
-import { cn } from "cn";
+import { cn } from "@/shared/lib/utils";
 
-export type Variant = {
+export type VariantOption = {
   name: string;
   value: number;
   disabled?: boolean;
 };
 
-interface GroupVariantsProps {
-  items: readonly Variant[];
-  onClick?: (value: Variant["value"]) => void;
+interface VariantSelectorProps {
+  items: readonly VariantOption[];
+  onChange?: (value: VariantOption["value"]) => void;
   selectedValue?: number;
   className?: string;
 }
 
-export function GroupVariants({
+export function VariantSelector({
   items,
-  onClick,
+  onChange,
   selectedValue,
   className,
-}: GroupVariantsProps) {
+}: VariantSelectorProps) {
   const selectedIndex = items.findIndex((item) => item.value === selectedValue);
 
   return (
@@ -52,7 +52,7 @@ export function GroupVariants({
                 "text-gray-500 opacity-50 pointer-events-none": item.disabled,
               },
             )}
-            onClick={() => onClick?.(item.value)}
+            onClick={() => onChange?.(item.value)}
           >
             {item.name}
           </button>
