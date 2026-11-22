@@ -1,12 +1,11 @@
 "use client";
 
 import { useIntersection } from "react-use";
-import { Title } from "./title";
-import { ProductCard } from "./product-card";
 import { useEffect, useRef } from "react";
 import { setActiveCategoryId } from "@/shared/store/category";
 import { cn } from "cn";
-import type { ProductCardData } from "@/entities/product";
+import { ProductCard, type ProductCardData } from "@/entities/product";
+import { Title } from "@/shared/ui";
 
 interface ProductsGroupListProps {
   title: string;

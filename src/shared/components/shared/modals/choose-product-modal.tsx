@@ -1,9 +1,7 @@
 "use client";
 
-import { Title } from "../title";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { PizzaImage } from "../pizza-image";
 import { GroupVariants, Variant } from "../group-variants";
 import type { Ingredients } from "@/shared/db/types";
 import { cn } from "cn";
@@ -14,8 +12,8 @@ import {
 } from "@/shared/helpers";
 import { AdditionalIngredient } from "./additional-ingredient";
 import { useModal } from "@/shared/hooks/use-modal";
-import { Button } from "@/shared/ui";
-import type { ProductWithVariant } from "@/entities/product";
+import { Button, Title } from "@/shared/ui";
+import { PizzaImage, type ProductWithVariant } from "@/entities/product";
 
 interface ChooseProductModalProps {
   product: ProductWithVariant[];

@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { Title } from "./title";
 import { Plus } from "lucide-react";
 import Image from "next/image";
-import { Button } from "@/shared/ui";
-import type { ProductCardData } from "@/entities/product";
+import { Button, Title } from "@/shared/ui";
+import type { ProductCardData } from "../model/types";
 
 type ProductCardProps = Omit<
   ProductCardData,
