@@ -7,7 +7,6 @@ import { PizzaImage } from "../pizza-image";
 import { GroupVariants, Variant } from "../group-variants";
 import { Ingredients, Products, ProductVariants } from "@/shared/lib/db/types";
 import { cn } from "cn";
-import { Button } from "../../ui";
 import {
   getPizzaTypeDescriptionAndProductCharacters,
   getSelectedProduct,
@@ -15,6 +14,7 @@ import {
 } from "@/shared/helpers";
 import { AdditionalIngredient } from "./additional-ingredient";
 import { useModal } from "@/shared/hooks/use-modal";
+import { Button } from "@/shared/ui";
 
 export interface Product {
   products: Products;

@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { cn } from "cn";
-import { Slider } from "../ui";
+import { Slider } from "@/shared/ui";
 
 interface RangeSliderProps {
   className?: string;

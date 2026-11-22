@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Title } from "./title";
-import { Button } from "../ui";
 import { Plus } from "lucide-react";
 import { ProductsForCard } from "./products-group-list";
 import Image from "next/image";
+import { Button } from "@/shared/ui";
 
 type ProductCardProps = Omit<
   ProductsForCard,
