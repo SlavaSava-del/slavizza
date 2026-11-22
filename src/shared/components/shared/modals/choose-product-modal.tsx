@@ -5,15 +5,15 @@ import { useGSAP } from "@gsap/react";
 import { GroupVariants, Variant } from "../group-variants";
 import type { Ingredients } from "@/shared/db/types";
 import { cn } from "cn";
-import {
-  getPizzaTypeDescriptionAndProductCharacters,
-  getSelectedProduct,
-  getSizesProduct,
-} from "@/shared/helpers";
+import { getSelectedProduct, getSizesProduct } from "@/shared/helpers";
 import { AdditionalIngredient } from "./additional-ingredient";
 import { useModal } from "@/shared/hooks/use-modal";
 import { Button, Title } from "@/shared/ui";
-import { PizzaImage, type ProductWithVariant } from "@/entities/product";
+import {
+  formatProductVariantDetails,
+  PizzaImage,
+  type ProductWithVariant,
+} from "@/entities/product";
 
 interface ChooseProductModalProps {
   product: ProductWithVariant[];
@@ -62,9 +62,7 @@ export function ChooseProductModal({
   const selectedProductVariants = selectedProduct.product_variants;
   const defaultVariantProduct = defaultVariant.products;
 
-  const productCharacters = getPizzaTypeDescriptionAndProductCharacters(
-    selectedProductVariants,
-  );
+  const productDetails = formatProductVariantDetails(selectedProductVariants);
 
   const totalPrice =
     selectedProductVariants.price +
@@ -103,7 +101,7 @@ export function ChooseProductModal({
             className="font-extrabold"
           />
 
-          <p className="text-gray-400 mb-1">{productCharacters}</p>
+          <p className="text-gray-400 mb-1">{productDetails}</p>
 
           <p className="font-medium text-sm text-gray-700 mb-4 leading-tight">
             {defaultVariantProduct.ingredientsForProduct !== null
