@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { PizzaImage } from "../pizza-image";
 import { GroupVariants, Variant } from "../group-variants";
-import type { Ingredients, Products, ProductVariants } from "@/shared/db/types";
+import type { Ingredients } from "@/shared/db/types";
 import { cn } from "cn";
 import {
   getPizzaTypeDescriptionAndProductCharacters,
@@ -15,16 +15,12 @@ import {
 import { AdditionalIngredient } from "./additional-ingredient";
 import { useModal } from "@/shared/hooks/use-modal";
 import { Button } from "@/shared/ui";
-
-export interface Product {
-  products: Products;
-  product_variants: ProductVariants;
-}
+import type { ProductWithVariant } from "@/entities/product";
 
 interface ChooseProductModalProps {
-  product: Product[];
+  product: ProductWithVariant[];
   ingredients: Ingredients[];
-  defaultVariant: Product;
+  defaultVariant: ProductWithVariant;
   className?: string;
 }
 

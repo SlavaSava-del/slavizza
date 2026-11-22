@@ -1,14 +1,17 @@
 import "server-only";
 
 import { eq } from "drizzle-orm";
-import type { Product } from "../components/shared/modals/choose-product-modal";
-import { db } from "../db";
-import { products, productVariants } from "../db/schema";
 import { cacheLife, cacheTag } from "next/cache";
+import { ProductWithVariant } from "../model/types";
+import { db } from "@/shared/db";
+import { products, productVariants } from "@/shared/db/schema";
 
 export const getProductVariantsAndDefault = async (
   id: string,
-): Promise<{ product: Product[]; defaultVariantProduct: Product }> => {
+): Promise<{
+  product: ProductWithVariant[];
+  defaultVariantProduct: ProductWithVariant;
+}> => {
   "use cache";
 
   cacheLife("minutes");

@@ -1,10 +1,10 @@
-import type { Product } from "../components/shared/modals/choose-product-modal";
+import { ProductWithVariant } from "@/entities/product";
 
 export const getSelectedProduct = (
-  product: Product[],
+  product: ProductWithVariant[],
   size: number,
   type: string | null,
-): Product => {
+): ProductWithVariant => {
   return (
     product.find(
       (item) =>

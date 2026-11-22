@@ -6,16 +6,11 @@ import { ProductCard } from "./product-card";
 import { useEffect, useRef } from "react";
 import { setActiveCategoryId } from "@/shared/store/category";
 import { cn } from "cn";
-import type { Products } from "@/shared/db/types";
-
-export type ProductsForCard = Products & {
-  price: number | null;
-  count: number;
-};
+import type { ProductCardData } from "@/entities/product";
 
 interface ProductsGroupListProps {
   title: string;
-  products: ProductsForCard[];
+  products: ProductCardData[];
   categoryId: number;
   listClassname?: string;
   className?: string;

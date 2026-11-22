@@ -5,9 +5,10 @@ import {
   Title,
   TopBar,
 } from "@/shared/components/shared";
-import { getCategories, getProducts } from "@/shared/db-data";
+import { getCategories } from "@/shared/db-data";
 import { FiltersSkeleton } from "../skeletons";
 import { Suspense } from "react";
+import { getProducts } from "@/entities/product";
 
 export async function HomeContent() {
   const [productsData, categoriesData] = await Promise.all([

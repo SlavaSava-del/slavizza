@@ -1,7 +1,8 @@
-import type { Variant } from "../components/shared/group-variants";
-import type { Product } from "../components/shared/modals/choose-product-modal";
+import { ProductSizeOption, ProductWithVariant } from "@/entities/product";
 
-export function getSizesProduct(product: Product[]): Variant[] {
+export function getSizesProduct(
+  product: ProductWithVariant[],
+): ProductSizeOption[] {
   return [
     ...new Map(
       product.map((item) => [

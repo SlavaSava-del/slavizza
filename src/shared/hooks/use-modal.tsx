@@ -1,11 +1,11 @@
 "use client";
 
+import type { ProductWithVariant } from "@/entities/product";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSet } from "react-use";
-import { Product } from "../components/shared/modals/choose-product-modal";
 
-export function useModal(defaultVariant: Product) {
+export function useModal(defaultVariant: ProductWithVariant) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();

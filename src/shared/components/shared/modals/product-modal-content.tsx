@@ -1,5 +1,6 @@
+import { getProductVariantsAndDefault } from "@/entities/product";
 import { ChooseProductModal } from "@/shared/components/shared";
-import { getIngredients, getProductVariantsAndDefault } from "@/shared/db-data";
+import { getIngredients } from "@/shared/db-data";
 
 interface ProductContentProps {
   params: Promise<{ id: string }>;

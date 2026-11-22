@@ -1,7 +1,7 @@
-import type { ProductVariants } from "../db/types";
+import { ProductVariant } from "@/entities/product";
 
 export function getPizzaTypeDescriptionAndProductCharacters(
-  item: ProductVariants,
+  item: ProductVariant,
 ) {
   const pizzaTypeDescription =
     item.pizzaType === "1"

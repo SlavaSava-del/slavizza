@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Title } from "./title";
 import { Plus } from "lucide-react";
-import { ProductsForCard } from "./products-group-list";
 import Image from "next/image";
 import { Button } from "@/shared/ui";
+import type { ProductCardData } from "@/entities/product";
 
 type ProductCardProps = Omit<
-  ProductsForCard,
+  ProductCardData,
   "allowAdditionalIngredients" | "categoryId"
 >;
 
