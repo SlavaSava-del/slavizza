@@ -1,5 +1,6 @@
-import { cn } from "@/shared/lib/utils";
 import React from "react";
+
+import { cn } from "@/shared/lib/utils";
 
 type TitleSize = "xs" | "base" | "sm" | "md" | "lg" | "xl" | "2xl";
 

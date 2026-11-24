@@ -2,9 +2,11 @@ import "server-only";
 
 import { eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
-import { ProductWithVariant } from "../model/types";
+
 import { db } from "@/shared/db";
 import { products, productVariants } from "@/shared/db/schema";
+
+import { ProductWithVariant } from "../model/types";
 
 export const getProductVariantsAndDefault = async (
   id: string,

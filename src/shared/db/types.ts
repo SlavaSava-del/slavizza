@@ -1,10 +1,10 @@
 import type {
+  cartItem,
+  cartItemsToIngredients,
   categories,
   ingredients,
   products,
   productVariants,
-  cartItem,
-  cartItemsToIngredients,
 } from "./schema";
 
 export type Products = typeof products.$inferSelect;

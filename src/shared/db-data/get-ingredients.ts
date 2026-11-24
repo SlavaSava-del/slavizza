@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
+
 import { db } from "../db";
 import { ingredients } from "../db/schema";
 import type { Ingredients } from "../db/types";

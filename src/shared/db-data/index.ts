@@ -1,2 +1,2 @@
-export { getIngredients } from "./get-ingredients";
 export { getCategories } from "./get-categories";
+export { getIngredients } from "./get-ingredients";

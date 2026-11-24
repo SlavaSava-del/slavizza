@@ -1,17 +1,23 @@
 "use client";
 
-import { cn } from "@/shared/lib/utils";
-import type { Ingredients } from "@/shared/db/types";
-import { Button, Title, VariantOption, VariantSelector } from "@/shared/ui";
 import {
   formatProductVariantDetails,
   PizzaImage,
   type ProductWithVariant,
 } from "@/entities/product";
-import { AdditionalIngredientOption } from "./additional-ingredient-option";
-import { useProductConfiguration } from "../model/use-product-configuration";
+import type { Ingredients } from "@/shared/db/types";
+import { cn } from "@/shared/lib/utils";
+import {
+  Button,
+  Title,
+  type VariantOption,
+  VariantSelector,
+} from "@/shared/ui";
+
 import { getProductSizeOptions } from "../lib/get-product-size-options";
 import { getSelectedProductVariant } from "../lib/get-selected-product-variant";
+import { useProductConfiguration } from "../model/use-product-configuration";
+import { AdditionalIngredientOption } from "./additional-ingredient-option";
 
 interface ProductConfiguratorProps {
   variants: ProductWithVariant[];

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MainIngredients } from "../services/main-ingredients";
+
 import { Api } from "../services/api-client";
+import { MainIngredients } from "../services/main-ingredients";
 
 export const useGetMainIngredients = () => {
   const [isLoading, setIsLoading] = useState(true);

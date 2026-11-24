@@ -1,10 +1,12 @@
-import { Container } from "./container";
-import Image from "next/image";
-import { ArrowRight, ShoppingCart, User } from "lucide-react";
-import Link from "next/link";
-import { SearchInput } from "./search-input";
 import { cn } from "cn";
+import { ArrowRight, ShoppingCart, User } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+
 import { Button } from "@/shared/ui";
+
+import { Container } from "./container";
+import { SearchInput } from "./search-input";
 
 interface HeaderProps {
   className?: string;

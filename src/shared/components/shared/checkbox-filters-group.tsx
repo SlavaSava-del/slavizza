@@ -1,10 +1,12 @@
 "use client";
 
-import { FilterChecboxProps, FilterCheckbox } from "./filter-checkbox";
-import { useState } from "react";
-import { CheckboxFiltersSkeleton } from "../skeletons";
 import { cn } from "cn";
+import { useState } from "react";
+
 import { Input } from "@/shared/ui";
+
+import { CheckboxFiltersSkeleton } from "../skeletons";
+import { FilterChecboxProps, FilterCheckbox } from "./filter-checkbox";
 
 type Item = FilterChecboxProps;
 

@@ -1,8 +1,9 @@
 "use client";
 
+import { cn } from "cn";
+
 import type { Categories } from "@/shared/db/types";
 import { useGetActiveId } from "@/shared/store/category";
-import { cn } from "cn";
 
 interface CategoriesListProps {
   categories: Categories[];

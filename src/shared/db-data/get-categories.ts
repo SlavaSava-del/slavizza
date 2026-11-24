@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
+
 import { db } from "../db";
 import { categories } from "../db/schema";
 import type { Categories } from "../db/types";

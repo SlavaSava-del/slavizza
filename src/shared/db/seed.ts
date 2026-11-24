@@ -1,15 +1,16 @@
+import { loadEnvConfig } from "@next/env";
+import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { reset } from "drizzle-seed";
-import * as schema from "./schema";
 import { Pool } from "pg";
-import { loadEnvConfig } from "@next/env";
+
 import {
   categoriesData,
   ingredientsData,
   productsData,
   productVariantsData,
 } from "./constants";
-import { sql } from "drizzle-orm";
+import * as schema from "./schema";
 
 loadEnvConfig(process.cwd());
 

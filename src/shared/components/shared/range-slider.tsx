@@ -1,8 +1,8 @@
 "use client";
 
+import { cn } from "cn";
 import * as React from "react";
 
-import { cn } from "cn";
 import { Slider } from "@/shared/ui";
 
 interface RangeSliderProps {

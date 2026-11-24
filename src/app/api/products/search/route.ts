@@ -1,7 +1,8 @@
-import { db } from "@/shared/db";
-import { products } from "@/shared/db/schema";
 import { ilike } from "drizzle-orm";
 import { NextRequest, NextResponse } from "next/server";
+
+import { db } from "@/shared/db";
+import { products } from "@/shared/db/schema";
 
 export async function GET(req: NextRequest) {
   const query = req.nextUrl.searchParams.get("query");

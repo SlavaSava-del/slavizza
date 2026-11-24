@@ -1,3 +1,6 @@
+import { Metadata } from "next";
+import { Suspense } from "react";
+
 import { getProductVariantsAndDefault } from "@/entities/product";
 import {
   HomeContent,
@@ -5,8 +8,6 @@ import {
   ProductModalShell,
 } from "@/shared/components/shared";
 import { ProductModalSkeleton } from "@/shared/components/skeletons";
-import { Metadata } from "next";
-import { Suspense } from "react";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { ProductVariant } from "../model/types";
 import { formatProductVariantDetails } from "./format-product-variant-details";
 

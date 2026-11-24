@@ -1,11 +1,13 @@
 "use client";
 
-import { CheckboxFiltersGroup } from "./checkbox-filters-group";
+import { cn } from "cn";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
+
 import { useFilters, useGetMainIngredients } from "@/shared/hooks";
-import { cn } from "cn";
 import { Input, Slider, Title } from "@/shared/ui";
+
+import { CheckboxFiltersGroup } from "./checkbox-filters-group";
 
 interface FiltersProps {
   className?: string;

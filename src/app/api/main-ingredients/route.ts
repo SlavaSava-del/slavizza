@@ -1,6 +1,7 @@
+import { NextResponse } from "next/server";
+
 import { db } from "@/shared/db";
 import { products } from "@/shared/db/schema";
-import { NextResponse } from "next/server";
 
 export async function GET() {
   const mainIngredients = await db

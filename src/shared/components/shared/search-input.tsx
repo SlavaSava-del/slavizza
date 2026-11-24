@@ -1,13 +1,14 @@
 "use client";
 
-import type { Products } from "@/shared/db/types";
-import { Api } from "@/shared/services/api-client";
 import { cn } from "cn";
 import { Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useClickAway, useDebounce } from "react-use";
+
+import type { Products } from "@/shared/db/types";
+import { Api } from "@/shared/services/api-client";
 
 interface SearchInputProps {
   className?: string;

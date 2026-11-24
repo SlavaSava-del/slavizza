@@ -1,9 +1,11 @@
 import "server-only";
 
-import { cacheLife, cacheTag } from "next/cache";
 import { count, eq, getColumns, min } from "drizzle-orm";
+import { cacheLife, cacheTag } from "next/cache";
+
 import { db } from "@/shared/db";
 import { products, productVariants } from "@/shared/db/schema";
+
 import type { ProductCardData } from "../model/types";
 
 export const getProducts = async (): Promise<ProductCardData[]> => {
