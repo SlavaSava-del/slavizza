@@ -1,13 +1,13 @@
 import { cn } from "cn";
 
-import type { Categories } from "@/shared/db/types";
+import { Category } from "@/entities/category";
 
 import { CategoriesList } from "./categories-list";
 import { Container } from "./container";
 import { SortPopup } from "./sort-popup";
 
 interface TopBarProps {
-  categories: Categories[];
+  categories: Category[];
   className?: string;
 }
 

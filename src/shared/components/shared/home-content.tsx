@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 
+import { getCategories } from "@/entities/category/server";
 import { getProducts } from "@/entities/product/server";
 import { ProductFilters } from "@/features/product-filters";
-import { getCategories } from "@/shared/db-data";
 import { Title } from "@/shared/ui";
 
 import { FiltersSkeleton } from "../skeletons";

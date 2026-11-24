@@ -2,11 +2,11 @@
 
 import { cn } from "cn";
 
-import type { Categories } from "@/shared/db/types";
+import { Category } from "@/entities/category";
 import { useGetActiveId } from "@/shared/store/category";
 
 interface CategoriesListProps {
-  categories: Categories[];
+  categories: Category[];
   className?: string;
 }
 
