@@ -18,7 +18,6 @@ interface CheckboxFiltersGroupProps {
   loading?: boolean;
   searchInputPlaceholder?: string;
   onClickCheckBox?: (key: string) => void;
-  defaultValue?: string[];
   className?: string;
   selectedValues: Set<string>;
   name?: string;
@@ -29,7 +28,6 @@ export function CheckboxFiltersGroup({
   title,
   items,
   defaultItems,
-  defaultValue,
   limit = 5,
   name,
   loading = false,
