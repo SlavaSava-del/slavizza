@@ -3,11 +3,10 @@ import { Suspense } from "react";
 
 import { getProductVariantsAndDefault } from "@/entities/product";
 import {
-  HomeContent,
   ProductModalContent,
   ProductModalShell,
-} from "@/shared/components/shared";
-import { ProductModalSkeleton } from "@/shared/components/skeletons";
+  ProductModalSkeleton,
+} from "@/widgets/product-modal";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;

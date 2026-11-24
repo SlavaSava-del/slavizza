@@ -5,7 +5,6 @@ export { FilterCheckbox } from "./filter-checkbox";
 export { Filters } from "./filters";
 export { Header } from "./header";
 export { HomeContent } from "./home-content";
-export * from "./modals";
 export { ProductsGroupList } from "./products-group-list";
 export { RangeSlider } from "./range-slider";
 export { SearchInput } from "./search-input";

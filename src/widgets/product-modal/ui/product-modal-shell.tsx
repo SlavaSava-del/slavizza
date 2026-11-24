@@ -2,6 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { ReactNode, useEffect, useRef } from "react";
 import { useClickAway } from "react-use";
@@ -56,17 +57,20 @@ export function ProductModalShell({ children }: ProductModalShellProps) {
 
       <div
         ref={modal}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Настройки товара"
         className="fixed rounded-3xl w-235 h-150 bg-white top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30"
       >
         {children}
 
-        <button onClick={() => router.push("/", { scroll: false })}>
-          <img
-            width={50}
-            height={50}
-            src="/cross.svg"
-            className="absolute top-0.5 p-3 -right-17 bg-white transition-all duration-200 rounded-full hover:bg-[#F9FAFB]"
-          />
+        <button
+          type="button"
+          aria-label="Закрыть окно настройки товара"
+          onClick={() => router.push("/", { scroll: false })}
+          className="absolute top-0.5 p-3 -right-17 bg-white transition-all duration-200 rounded-full hover:bg-[#F9FAFB]"
+        >
+          <X aria-hidden="true" />
         </button>
       </div>
     </div>
