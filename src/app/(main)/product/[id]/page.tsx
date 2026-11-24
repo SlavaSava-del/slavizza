@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { Suspense } from "react";
 
-import { getProductVariantsAndDefault } from "@/entities/product";
+import { getProductVariantsAndDefault } from "@/entities/product/server";
 import {
   ProductModalContent,
   ProductModalShell,

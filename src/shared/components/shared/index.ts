@@ -3,7 +3,6 @@ export { CheckboxFiltersGroup } from "./checkbox-filters-group";
 export { Container } from "./container";
 export { FilterCheckbox } from "./filter-checkbox";
 export { Header } from "./header";
-export { HomeContent } from "./home-content";
 export { ProductsGroupList } from "./products-group-list";
 export { SearchInput } from "./search-input";
 export { SortPopup } from "./sort-popup";

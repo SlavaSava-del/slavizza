@@ -1,4 +1,4 @@
-import { getProductVariantsAndDefault } from "@/entities/product";
+import { getProductVariantsAndDefault } from "@/entities/product/server";
 import { ProductConfigurator } from "@/features/product-configurator";
 import { getIngredients } from "@/shared/db-data";
 

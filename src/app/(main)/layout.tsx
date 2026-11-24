@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { Header, HomeContent } from "@/shared/components/shared";
+import { Header } from "@/shared/components/shared";
+import { HomeContent } from "@/shared/components/shared/home-content";
 
 export const metadata: Metadata = {
   title: { default: "Slavizza | Главная", template: "Slavizza | %s" },

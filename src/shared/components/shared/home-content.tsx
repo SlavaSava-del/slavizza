@@ -1,16 +1,14 @@
 import { Suspense } from "react";
 
-import { getProducts } from "@/entities/product";
+import { getProducts } from "@/entities/product/server";
 import { ProductFilters } from "@/features/product-filters";
-import {
-  Container,
-  ProductsGroupList,
-  TopBar,
-} from "@/shared/components/shared";
 import { getCategories } from "@/shared/db-data";
 import { Title } from "@/shared/ui";
 
 import { FiltersSkeleton } from "../skeletons";
+import { Container } from "./container";
+import { ProductsGroupList } from "./products-group-list";
+import { TopBar } from "./top-bar";
 
 export async function HomeContent() {
   const [productsData, categoriesData] = await Promise.all([
