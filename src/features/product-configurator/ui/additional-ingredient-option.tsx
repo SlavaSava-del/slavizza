@@ -2,33 +2,35 @@ import { cn } from "cn";
 import { CircleCheck } from "lucide-react";
 import Image from "next/image";
 
-interface AdditionalIngredientProps {
+interface AdditionalIngredientOptionProps {
   name: string;
   price: number;
   imageUrl: string;
-  active: boolean;
-  onClick: () => void;
+  selected: boolean;
+  onToggle: () => void;
   className?: string;
 }
 
-export function AdditionalIngredient({
+export function AdditionalIngredientOption({
   name,
   price,
   imageUrl,
-  active,
-  onClick,
+  selected,
+  onToggle,
   className,
-}: AdditionalIngredientProps) {
+}: AdditionalIngredientOptionProps) {
   return (
     <button
-      onClick={onClick}
+      type="button"
+      aria-pressed={selected}
+      onClick={onToggle}
       className={cn(
-        className,
         "relative flex flex-col justify-between items-center py-1 rounded-2xl bg-gray-50 gap-1 outline outline-transparent hover:shadow-lg transition-all duration-200",
-        active && "outline-primary",
+        selected && "outline-primary",
+        className,
       )}
     >
-      {active && (
+      {selected && (
         <CircleCheck className="absolute top-1 right-1 text-primary" />
       )}
 
@@ -36,7 +38,7 @@ export function AdditionalIngredient({
 
       <span className="text-center font-bold text-xs">{name}</span>
 
-      <span className="text-center font-extrabold text-sm">{price}₽</span>
+      <span className="text-center font-extrabold text-sm">{price} ₽</span>
     </button>
   );
 }

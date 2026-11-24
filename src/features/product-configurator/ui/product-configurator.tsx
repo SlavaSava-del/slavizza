@@ -1,37 +1,31 @@
 "use client";
 
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import type { Ingredients } from "@/shared/db/types";
 import { cn } from "@/shared/lib/utils";
-import { AdditionalIngredient } from "./additional-ingredient";
+import type { Ingredients } from "@/shared/db/types";
 import { Button, Title, VariantOption, VariantSelector } from "@/shared/ui";
 import {
   formatProductVariantDetails,
   PizzaImage,
   type ProductWithVariant,
 } from "@/entities/product";
-import {
-  getProductSizeOptions,
-  getSelectedProductVariant,
-  useProductConfiguration,
-} from "@/features/product-configurator";
+import { AdditionalIngredientOption } from "./additional-ingredient-option";
+import { useProductConfiguration } from "../model/use-product-configuration";
+import { getProductSizeOptions } from "../lib/get-product-size-options";
+import { getSelectedProductVariant } from "../lib/get-selected-product-variant";
 
-interface ChooseProductModalProps {
-  product: ProductWithVariant[];
+interface ProductConfiguratorProps {
+  variants: ProductWithVariant[];
   ingredients: Ingredients[];
   defaultVariant: ProductWithVariant;
   className?: string;
 }
 
-gsap.registerPlugin(useGSAP);
-
-export function ChooseProductModal({
-  product,
+export function ProductConfigurator({
+  variants,
   ingredients,
   defaultVariant,
   className,
-}: ChooseProductModalProps) {
+}: ProductConfiguratorProps) {
   const {
     size,
     setSize,
@@ -42,7 +36,7 @@ export function ChooseProductModal({
   } = useProductConfiguration(defaultVariant);
 
   function handleChangeSize(value: number) {
-    const availableTypes = product
+    const availableTypes = variants
       .filter((item) => item.product_variants.size === value)
       .map((item) => item.product_variants.pizzaType);
 
@@ -53,9 +47,9 @@ export function ChooseProductModal({
     }
   }
 
-  const sizes = getProductSizeOptions(product);
-  const selectedProduct = getSelectedProductVariant(product, size, pizzaType);
-  const availablePizzaTypes = product
+  const sizes = getProductSizeOptions(variants);
+  const selectedProduct = getSelectedProductVariant(variants, size, pizzaType);
+  const availablePizzaTypes = variants
     .filter((item) => item.product_variants.size === size)
     .map((item) => item.product_variants.pizzaType);
 
@@ -146,13 +140,13 @@ export function ChooseProductModal({
 
                 <div className="grid grid-cols-3 gap-5 mb-6">
                   {ingredients.map((item) => (
-                    <AdditionalIngredient
+                    <AdditionalIngredientOption
                       key={item.id}
                       name={item.name}
                       price={item.price}
                       imageUrl={item.imageUrl}
-                      onClick={() => toggleIngredient(item.id)}
-                      active={selectedIngredientIds.has(item.id)}
+                      onToggle={() => toggleIngredient(item.id)}
+                      selected={selectedIngredientIds.has(item.id)}
                     />
                   ))}
                 </div>

@@ -1,5 +1,5 @@
 import { getProductVariantsAndDefault } from "@/entities/product";
-import { ChooseProductModal } from "@/shared/components/shared";
+import { ProductConfigurator } from "@/features/product-configurator";
 import { getIngredients } from "@/shared/db-data";
 
 interface ProductContentProps {
@@ -15,8 +15,8 @@ export async function ProductModalContent({ params }: ProductContentProps) {
   ]);
 
   return (
-    <ChooseProductModal
-      product={product}
+    <ProductConfigurator
+      variants={product}
       ingredients={ingredients}
       defaultVariant={defaultVariantProduct}
     />
