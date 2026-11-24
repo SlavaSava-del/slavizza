@@ -4,20 +4,20 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useSet } from "react-use";
 
-interface PriceProps {
+interface PriceRange {
   priceFrom: number;
   priceTo: number;
 }
 
-export const useFilters = () => {
+export const useProductFilters = () => {
   const searchParams = useSearchParams();
 
-  const [sliderValue, setSliderValue] = useState<PriceProps>({
+  const [priceRange, setPriceRange] = useState<PriceRange>({
     priceFrom: Number(searchParams.get("priceFrom")) || 0,
     priceTo: Number(searchParams.get("priceTo")) || 1000,
   });
 
-  const [selectedFeatures, { toggle: onAddFeature }] = useSet(
+  const [selectedFeatures, { toggle: toggleFeature }] = useSet(
     new Set<string>(
       searchParams.has("selectedFeatures")
         ? searchParams.get("selectedFeatures")?.split(",")
@@ -25,7 +25,7 @@ export const useFilters = () => {
     ),
   );
 
-  const [selectedIngredients, { toggle: onAddId }] = useSet(
+  const [selectedIngredients, { toggle: toggleIngredient }] = useSet(
     new Set<string>(
       searchParams.has("selectedIngredients")
         ? searchParams.get("selectedIngredients")?.split(",")
@@ -34,11 +34,11 @@ export const useFilters = () => {
   );
 
   return {
-    sliderValue,
-    setSliderValue,
+    priceRange,
+    setPriceRange,
     selectedFeatures,
-    onAddFeature,
+    toggleFeature,
     selectedIngredients,
-    onAddId,
+    toggleIngredient,
   };
 };

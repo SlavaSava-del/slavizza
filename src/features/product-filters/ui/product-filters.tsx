@@ -1,56 +1,59 @@
 "use client";
 
-import { cn } from "cn";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-import { useFilters, useGetMainIngredients } from "@/shared/hooks";
+import { CheckboxFiltersGroup } from "@/shared/components/shared";
+import { useGetMainIngredients } from "@/shared/hooks";
 import { Input, Slider, Title } from "@/shared/ui";
 
-import { CheckboxFiltersGroup } from "./checkbox-filters-group";
+import { useProductFilters } from "../model/use-product-filters";
 
-interface FiltersProps {
-  className?: string;
-}
-
-export function Filters({ className }: FiltersProps) {
+export function ProductFilters() {
   const router = useRouter();
   const pathname = usePathname();
 
   const { ingredients, isLoading } = useGetMainIngredients();
   const {
-    sliderValue,
-    setSliderValue,
+    priceRange,
+    setPriceRange,
     selectedFeatures,
-    onAddFeature,
+    toggleFeature,
     selectedIngredients,
-    onAddId,
-  } = useFilters();
+    toggleIngredient,
+  } = useProductFilters();
 
   useEffect(() => {
     const timeout = setTimeout(() => {
       const params = new URLSearchParams();
 
-      sliderValue.priceFrom !== 0 &&
-        params.set("priceFrom", String(sliderValue.priceFrom));
+      if (priceRange.priceFrom !== 0) {
+        params.set("priceFrom", String(priceRange.priceFrom));
+      }
 
-      sliderValue.priceTo !== 1000 &&
-        params.set("priceTo", String(sliderValue.priceTo));
+      if (priceRange.priceTo !== 1000) {
+        params.set("priceTo", String(priceRange.priceTo));
+      }
 
-      selectedFeatures.size > 0 &&
+      if (selectedFeatures.size > 0) {
         params.set("selectedFeatures", [...selectedFeatures].join(","));
+      }
 
-      selectedIngredients.size > 0 &&
+      if (selectedIngredients.size > 0) {
         params.set("selectedIngredients", [...selectedIngredients].join(","));
+      }
 
-      router.push(`${pathname}?${params.toString()}`, { scroll: false });
+      const query = params.toString();
+      const url = query ? `${pathname}?${params.toString()}` : pathname;
+
+      router.replace(url, { scroll: false });
     }, 100);
 
     return () => clearTimeout(timeout);
-  }, [selectedIngredients, selectedFeatures, sliderValue]);
+  }, [selectedIngredients, selectedFeatures, priceRange, pathname, router]);
 
   return (
-    <div className={cn("", className)}>
+    <>
       <Title text="Фильтрация" size="sm" className="mb-5 font-bold" />
 
       <CheckboxFiltersGroup
@@ -60,7 +63,7 @@ export function Filters({ className }: FiltersProps) {
           { text: "Новинки", value: "new" },
           { text: "Суперцена", value: "superPrice" },
         ]}
-        onClickCheckBox={onAddFeature}
+        onClickCheckBox={toggleFeature}
         selectedValues={selectedFeatures}
         name="features"
       />
@@ -74,9 +77,9 @@ export function Filters({ className }: FiltersProps) {
             placeholder="0"
             min={0}
             max={1000}
-            value={sliderValue.priceFrom}
+            value={priceRange.priceFrom}
             onChange={(e) =>
-              setSliderValue((prev) => ({
+              setPriceRange((prev) => ({
                 ...prev,
                 priceFrom: +e.target.value,
               }))
@@ -87,9 +90,9 @@ export function Filters({ className }: FiltersProps) {
             placeholder="1000"
             min={0}
             max={1000}
-            value={sliderValue.priceTo}
+            value={priceRange.priceTo}
             onChange={(e) =>
-              setSliderValue((prev) => ({
+              setPriceRange((prev) => ({
                 ...prev,
                 priceTo: +e.target.value,
               }))
@@ -98,14 +101,14 @@ export function Filters({ className }: FiltersProps) {
         </div>
 
         <Slider
-          value={[sliderValue.priceFrom, sliderValue.priceTo]}
+          value={[priceRange.priceFrom, priceRange.priceTo]}
           min={0}
           max={1000}
           step={10}
           onValueChange={(value) => {
             if (typeof value === "number") return;
 
-            setSliderValue((prev) => ({
+            setPriceRange((prev) => ({
               ...prev,
               priceFrom: value[0],
               priceTo: value[1],
@@ -122,10 +125,10 @@ export function Filters({ className }: FiltersProps) {
         loading={isLoading}
         defaultItems={ingredients.slice(0, 6)}
         items={ingredients}
-        onClickCheckBox={onAddId}
+        onClickCheckBox={toggleIngredient}
         selectedValues={selectedIngredients}
         name="ingredients"
       />
-    </div>
+    </>
   );
 }

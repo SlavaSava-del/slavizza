@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 
 import { getProducts } from "@/entities/product";
+import { ProductFilters } from "@/features/product-filters";
 import {
   Container,
-  Filters,
   ProductsGroupList,
   TopBar,
 } from "@/shared/components/shared";
@@ -30,7 +30,7 @@ export async function HomeContent() {
         <div className="flex gap-15">
           <div className="w-62.5">
             <Suspense fallback={<FiltersSkeleton />}>
-              <Filters />
+              <ProductFilters />
             </Suspense>
           </div>
 
