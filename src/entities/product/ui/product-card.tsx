@@ -23,12 +23,28 @@ export function ProductCard({
   isHit,
   isSuperPrice,
 }: ProductCardProps) {
-  const isHaveFeauture = isNew || isHit || isSuperPrice;
-  const featureImg = isNew
-    ? "/slavizza_novinka.webp"
+  const productBadge = isNew
+    ? {
+        src: "/slavizza-new.webp",
+        alt: "Новинка",
+        width: 1774,
+        height: 887,
+      }
     : isHit
-      ? "/slavizza_hit.webp"
-      : "/slavizza_supertsena.webp";
+      ? {
+          src: "/slavizza-hit.webp",
+          alt: "Хит",
+          width: 582,
+          height: 361,
+        }
+      : isSuperPrice
+        ? {
+            src: "/slavizza-superprice.webp",
+            alt: "Суперцена",
+            width: 1774,
+            height: 887,
+          }
+        : null;
 
   return (
     <Link
@@ -36,11 +52,13 @@ export function ProductCard({
       scroll={false}
       className="group flex flex-col h-full relative"
     >
-      {isHaveFeauture && (
-        <img
-          src={featureImg}
-          alt="sticker"
-          className="group-hover:translate-y-1 group-hover:rotate-3 absolute top-2 left-2 h-16 transition-all duration-200 z-5"
+      {productBadge && (
+        <Image
+          src={productBadge.src}
+          width={productBadge.width}
+          height={productBadge.height}
+          alt={productBadge.alt}
+          className="group-hover:translate-y-1 group-hover:rotate-3 absolute top-2 left-2 h-17 w-auto transition-all duration-200 z-5"
         />
       )}
 

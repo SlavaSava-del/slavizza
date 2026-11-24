@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import {
   formatProductVariantDetails,
   PizzaImage,
@@ -94,10 +96,12 @@ export function ProductConfigurator({
           alt={selectedProduct.products.name}
         />
       ) : (
-        <img
-          className="p-7"
+        <Image
           src={selectedProductVariants.imageUrl}
           alt={selectedProduct.products.name}
+          width={500}
+          height={500}
+          className="h-auto w-full object-contain p-7"
         />
       )}
 

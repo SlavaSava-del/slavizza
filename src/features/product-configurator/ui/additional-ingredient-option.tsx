@@ -1,6 +1,7 @@
-import { cn } from "cn";
 import { CircleCheck } from "lucide-react";
 import Image from "next/image";
+
+import { cn } from "@/shared/lib/utils";
 
 interface AdditionalIngredientOptionProps {
   name: string;

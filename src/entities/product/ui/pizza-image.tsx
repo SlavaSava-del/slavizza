@@ -1,4 +1,6 @@
-import { cn } from "cn";
+import Image from "next/image";
+
+import { cn } from "@/shared/lib/utils";
 
 interface PizzaImageProps {
   imageUrl: string;
@@ -20,11 +22,13 @@ export function PizzaImage({
         className,
       )}
     >
-      <img
+      <Image
+        width={450}
+        height={450}
         src={imageUrl}
         alt={alt}
         className={cn(
-          "relative left-2 top-2 transition-all duration-300 z-10",
+          "relative left-2 top-2 object-contain transition-all duration-300 z-10",
           {
             "w-75 h-75": size === 20,
             "w-87.5 h-87.5": size === 25,
