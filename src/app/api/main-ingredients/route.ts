@@ -3,23 +3,12 @@ import { NextResponse } from "next/server";
 import { db } from "@/shared/db";
 import { products } from "@/shared/db/schema";
 
+import { buildIngredientFilterOptions } from "./build-ingredient-filter-options";
+
 export async function GET() {
-  const mainIngredients = await db
+  const rows = await db
     .select({ ingredients: products.ingredientsForProduct })
     .from(products);
 
-  const set = new Set<string>();
-
-  mainIngredients.forEach((ingredientsProduct) =>
-    ingredientsProduct.ingredients?.forEach((ingredient) =>
-      set.add(ingredient[0].toUpperCase() + ingredient.slice(1).toLowerCase()),
-    ),
-  );
-
-  const result = Array.from(set, (text, i) => ({
-    text,
-    value: String(i + 1),
-  }));
-
-  return NextResponse.json(result);
+  return NextResponse.json(buildIngredientFilterOptions(rows));
 }

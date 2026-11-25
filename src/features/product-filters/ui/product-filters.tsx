@@ -4,16 +4,16 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 import { CheckboxFiltersGroup } from "@/shared/components/shared";
-import { useGetMainIngredients } from "@/shared/hooks";
 import { Input, Slider, Title } from "@/shared/ui";
 
+import { useIngredientFilterOptions } from "../model/use-ingredient-filter-options";
 import { useProductFilters } from "../model/use-product-filters";
 
 export function ProductFilters() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const { ingredients, isLoading } = useGetMainIngredients();
+  const { ingredients, isLoading } = useIngredientFilterOptions();
   const {
     priceRange,
     setPriceRange,
