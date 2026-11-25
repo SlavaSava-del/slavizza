@@ -5,7 +5,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/shared/db";
 import { ingredients } from "@/shared/db/schema";
 
-import { Ingredient } from "../model/types";
+import type { Ingredient } from "../model/types";
 
 export const getAdditionalIngredients = async (): Promise<Ingredient[]> => {
   "use cache";
