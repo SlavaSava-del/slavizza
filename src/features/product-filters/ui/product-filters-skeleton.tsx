@@ -1,6 +1,6 @@
 import { Skeleton } from "@/shared/ui";
 
-export function FiltersSkeleton() {
+export function ProductFiltersSkeleton() {
   return (
     <div className="flex flex-col gap-5">
       <Skeleton className="rounded-[8px] h-7 w-full" />

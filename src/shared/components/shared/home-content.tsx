@@ -2,10 +2,12 @@ import { Suspense } from "react";
 
 import { getCategories } from "@/entities/category/server";
 import { getProducts } from "@/entities/product/server";
-import { ProductFilters } from "@/features/product-filters";
+import {
+  ProductFilters,
+  ProductFiltersSkeleton,
+} from "@/features/product-filters";
 import { Title } from "@/shared/ui";
 
-import { FiltersSkeleton } from "../skeletons";
 import { Container } from "./container";
 import { ProductsGroupList } from "./products-group-list";
 import { TopBar } from "./top-bar";
@@ -27,7 +29,7 @@ export async function HomeContent() {
       <Container className="mt-10 pb-14">
         <div className="flex gap-15">
           <div className="w-62.5">
-            <Suspense fallback={<FiltersSkeleton />}>
+            <Suspense fallback={<ProductFiltersSkeleton />}>
               <ProductFilters />
             </Suspense>
           </div>

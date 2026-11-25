@@ -3,11 +3,11 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-import { CheckboxFiltersGroup } from "@/shared/components/shared";
 import { Input, Slider, Title } from "@/shared/ui";
 
 import { useIngredientFilterOptions } from "../model/use-ingredient-filter-options";
 import { useProductFilters } from "../model/use-product-filters";
+import { CheckboxFiltersGroup } from "./checkbox-filters-group";
 
 export function ProductFilters() {
   const router = useRouter();
@@ -123,7 +123,6 @@ export function ProductFilters() {
         className="mt-5"
         limit={6}
         loading={isLoading}
-        defaultItems={ingredients.slice(0, 6)}
         items={ingredients}
         onClickCheckBox={toggleIngredient}
         selectedValues={selectedIngredients}

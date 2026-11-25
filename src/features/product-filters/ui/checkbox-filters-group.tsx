@@ -5,15 +5,14 @@ import { useState } from "react";
 
 import { Input } from "@/shared/ui";
 
-import { CheckboxFiltersSkeleton } from "../skeletons";
-import { FilterChecboxProps, FilterCheckbox } from "./filter-checkbox";
+import { CheckboxFiltersSkeleton } from "./checkbox-filters-skeleton";
+import { FilterCheckbox, type FilterCheckboxProps } from "./filter-checkbox";
 
-type Item = FilterChecboxProps;
+type Item = FilterCheckboxProps;
 
 interface CheckboxFiltersGroupProps {
   title: string;
   items: Item[];
-  defaultItems?: Item[];
   limit?: number;
   loading?: boolean;
   searchInputPlaceholder?: string;
@@ -27,7 +26,6 @@ export function CheckboxFiltersGroup({
   className,
   title,
   items,
-  defaultItems,
   limit = 5,
   name,
   loading = false,
@@ -51,7 +49,7 @@ export function CheckboxFiltersGroup({
     ? items.filter((item) =>
         item.text.toLowerCase().includes(searchValue.toLowerCase()),
       )
-    : (defaultItems || items).slice(0, limit);
+    : items.slice(0, limit);
 
   return (
     <div className={cn("", className)}>
@@ -73,9 +71,9 @@ export function CheckboxFiltersGroup({
           showAll && "max-h-96 pr-2 overflow-auto scrollbar",
         )}
       >
-        {list.map((item, i) => (
+        {list.map((item) => (
           <FilterCheckbox
-            key={i}
+            key={item.value}
             value={item.value}
             text={item.text}
             checked={selectedValues.has(item.value)}
@@ -89,6 +87,7 @@ export function CheckboxFiltersGroup({
       {items.length > limit && (
         <div className={showAll ? "border-t border-neutral-100 mt-3" : ""}>
           <button
+            type="button"
             onClick={() => setShowAll(!showAll)}
             className="text-primary mt-4"
           >

@@ -2,7 +2,7 @@ import React from "react";
 
 import { Checkbox } from "@/shared/ui";
 
-export interface FilterChecboxProps {
+export interface FilterCheckboxProps {
   text: string;
   value: string;
   endAdornment?: React.ReactNode;
@@ -18,7 +18,7 @@ export const FilterCheckbox = ({
   onCheckedChange,
   checked,
   name,
-}: FilterChecboxProps) => {
+}: FilterCheckboxProps) => {
   return (
     <div className="flex items-center space-x-2">
       <Checkbox

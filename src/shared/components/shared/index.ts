@@ -1,7 +1,5 @@
 export { CategoriesList } from "./categories-list";
-export { CheckboxFiltersGroup } from "./checkbox-filters-group";
 export { Container } from "./container";
-export { FilterCheckbox } from "./filter-checkbox";
 export { Header } from "./header";
 export { ProductsGroupList } from "./products-group-list";
 export { SearchInput } from "./search-input";
