@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 
+import { Ingredient } from "@/entities/ingredient";
 import {
   formatProductVariantDetails,
   PizzaImage,
   type ProductWithVariant,
 } from "@/entities/product";
-import type { Ingredients } from "@/shared/db/types";
 import { cn } from "@/shared/lib/utils";
 import {
   Button,
@@ -23,7 +23,7 @@ import { AdditionalIngredientOption } from "./additional-ingredient-option";
 
 interface ProductConfiguratorProps {
   variants: ProductWithVariant[];
-  ingredients: Ingredients[];
+  ingredients: Ingredient[];
   defaultVariant: ProductWithVariant;
   className?: string;
 }
@@ -99,8 +99,8 @@ export function ProductConfigurator({
         <Image
           src={selectedProductVariants.imageUrl}
           alt={selectedProduct.products.name}
-          width={500}
-          height={500}
+          width={450}
+          height={450}
           className="h-auto w-full object-contain p-7"
         />
       )}
