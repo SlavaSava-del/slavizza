@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { getProductVariantsAndDefault } from "@/entities/product/server";
@@ -15,16 +16,20 @@ interface ProductPageProps {
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
-  "use cache";
-
   const { id } = await params;
 
-  const { defaultVariantProduct } = await getProductVariantsAndDefault(id);
+  const result = await getProductVariantsAndDefault(id);
+
+  if (!result) {
+    return notFound();
+  }
+
+  const { defaultVariant } = result;
 
   return {
-    title: defaultVariantProduct.product_variants.pizzaType
-      ? `Пицца ${defaultVariantProduct.products.name}`
-      : defaultVariantProduct.products.name,
+    title: defaultVariant.product_variants.pizzaType
+      ? `Пицца ${defaultVariant.products.name}`
+      : defaultVariant.products.name,
   };
 }
 

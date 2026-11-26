@@ -6,27 +6,38 @@ import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/shared/db";
 import { products, productVariants } from "@/shared/db/schema";
 
-import { ProductWithVariant } from "../model/types";
+import { selectDefaultVariant } from "../lib/select-default-variant";
+import type { ProductWithVariant } from "../model/types";
 
 export const getProductVariantsAndDefault = async (
   id: string,
 ): Promise<{
-  product: ProductWithVariant[];
-  defaultVariantProduct: ProductWithVariant;
-}> => {
+  variants: ProductWithVariant[];
+  defaultVariant: ProductWithVariant;
+} | null> => {
   "use cache";
 
   cacheLife("minutes");
+
+  const productId = Number(id);
+
+  if (!/^\d+$/.test(id) || productId < 1 || productId > 2_147_483_647) {
+    return null;
+  }
+
   cacheTag(`product-modal-${id}`);
 
-  const product = await db
+  const variants = await db
     .select()
     .from(products)
     .innerJoin(productVariants, eq(products.id, productVariants.productId))
-    .where(eq(products.id, Number(id)));
+    .where(eq(products.id, productId));
 
-  const defaultVariantProduct =
-    product.find((item) => item.product_variants.isDefault) ?? product[0];
+  const defaultVariant = selectDefaultVariant(variants);
 
-  return { product, defaultVariantProduct };
+  if (!defaultVariant) {
+    return null;
+  }
+
+  return { variants, defaultVariant };
 };

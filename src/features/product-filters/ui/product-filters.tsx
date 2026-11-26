@@ -24,6 +24,8 @@ export function ProductFilters() {
   } = useProductFilters();
 
   useEffect(() => {
+    if (pathname !== "/") return;
+
     const timeout = setTimeout(() => {
       const params = new URLSearchParams();
 
