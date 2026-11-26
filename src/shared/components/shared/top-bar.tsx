@@ -1,9 +1,8 @@
-import { cn } from "cn";
-
 import { Category } from "@/entities/category";
+import { cn } from "@/shared/lib/utils";
+import { Container } from "@/shared/ui";
 
 import { CategoriesList } from "./categories-list";
-import { Container } from "./container";
 import { SortPopup } from "./sort-popup";
 
 interface TopBarProps {

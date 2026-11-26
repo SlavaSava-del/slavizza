@@ -4,9 +4,7 @@ import Link from "next/link";
 
 import { SearchInput } from "@/features/product-search";
 import { cn } from "@/shared/lib/utils";
-import { Button } from "@/shared/ui";
-
-import { Container } from "./container";
+import { Button, Container } from "@/shared/ui";
 
 interface HeaderProps {
   className?: string;

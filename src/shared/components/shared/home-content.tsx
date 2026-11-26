@@ -6,9 +6,8 @@ import {
   ProductFilters,
   ProductFiltersSkeleton,
 } from "@/features/product-filters";
-import { Title } from "@/shared/ui";
+import { Container, Title } from "@/shared/ui";
 
-import { Container } from "./container";
 import { ProductsGroupList } from "./products-group-list";
 import { TopBar } from "./top-bar";
 
