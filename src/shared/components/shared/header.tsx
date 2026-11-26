@@ -1,12 +1,12 @@
-import { cn } from "cn";
 import { ArrowRight, ShoppingCart, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { SearchInput } from "@/features/product-search";
+import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui";
 
 import { Container } from "./container";
-import { SearchInput } from "./search-input";
 
 interface HeaderProps {
   className?: string;

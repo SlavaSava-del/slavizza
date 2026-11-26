@@ -1,39 +1,28 @@
 "use client";
 
-import { cn } from "cn";
 import { Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useClickAway, useDebounce } from "react-use";
+import { useClickAway } from "react-use";
 
-import type { Products } from "@/shared/db/types";
-import { Api } from "@/shared/services/api-client";
+import { cn } from "@/shared/lib/utils";
+
+import { useProductSearch } from "../model/use-product-search";
 
 interface SearchInputProps {
   className?: string;
 }
 
 export function SearchInput({ className }: SearchInputProps) {
-  const [products, setProducts] = useState<Products[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const products = useProductSearch(searchQuery);
   const [focused, setFocused] = useState(false);
   const ref = useRef(null);
 
   useClickAway(ref, () => {
     setFocused(false);
   });
-
-  useDebounce(
-    () => {
-      Api.productsSearch
-        .search(searchQuery)
-        .then((items) => setProducts(items))
-        .catch((e) => console.error(e));
-    },
-    250,
-    [searchQuery],
-  );
 
   useEffect(() => {
     if (!focused) return;
@@ -53,7 +42,6 @@ export function SearchInput({ className }: SearchInputProps) {
   const onClickItem = () => {
     setFocused(false);
     setSearchQuery("");
-    setProducts([]);
   };
 
   return (
