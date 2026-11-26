@@ -1,4 +1,4 @@
-import { Category } from "@/entities/category";
+import type { Category } from "@/entities/category";
 import { cn } from "@/shared/lib/utils";
 import { Container } from "@/shared/ui";
 

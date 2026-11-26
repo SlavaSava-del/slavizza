@@ -1,5 +1,6 @@
-import { cn } from "cn";
 import { ArrowUpDown } from "lucide-react";
+
+import { cn } from "@/shared/lib/utils";
 
 interface SortPopupProps {
   className?: string;

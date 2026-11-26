@@ -1,9 +1,9 @@
 "use client";
 
-import { cn } from "cn";
+import type { Category } from "@/entities/category";
+import { cn } from "@/shared/lib/utils";
 
-import { Category } from "@/entities/category";
-import { useGetActiveId } from "@/shared/store/category";
+import { useActiveCategoryId } from "../model/category";
 
 interface CategoriesListProps {
   categories: Category[];
@@ -11,7 +11,7 @@ interface CategoriesListProps {
 }
 
 export function CategoriesList({ className, categories }: CategoriesListProps) {
-  const activeCategoryId = useGetActiveId();
+  const activeCategoryId = useActiveCategoryId();
 
   return (
     <div
@@ -27,7 +27,7 @@ export function CategoriesList({ className, categories }: CategoriesListProps) {
               "bg-white shadow-md shadow-gray-200 text-primary",
           )}
         >
-          <button>{name}</button>
+          {name}
         </a>
       ))}
     </div>

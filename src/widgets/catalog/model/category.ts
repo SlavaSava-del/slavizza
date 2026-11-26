@@ -12,6 +12,7 @@ const categoryStore: StateCreator<ICategoryState> = (set) => ({
 
 const useCategoryStore = create<ICategoryState>()(categoryStore);
 
-export const useGetActiveId = () => useCategoryStore((state) => state.activeId);
+export const useActiveCategoryId = () =>
+  useCategoryStore((state) => state.activeId);
 export const setActiveCategoryId = (activeId: number) =>
   useCategoryStore.getState().setActiveId(activeId);

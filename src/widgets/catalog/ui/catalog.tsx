@@ -11,7 +11,7 @@ import { Container, Title } from "@/shared/ui";
 import { ProductsGroupList } from "./products-group-list";
 import { TopBar } from "./top-bar";
 
-export async function HomeContent() {
+export async function Catalog() {
   const [productsData, categoriesData] = await Promise.all([
     getProducts(),
     getCategories(),

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { HomeContent } from "@/shared/components/shared/home-content";
+import { Catalog } from "@/widgets/catalog";
 import { Header } from "@/widgets/header";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export default function MainLayout({
   return (
     <main className="min-h-screen">
       <Header />
-      <HomeContent />
+      <Catalog />
       {children}
     </main>
   );
