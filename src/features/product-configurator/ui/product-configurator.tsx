@@ -16,6 +16,8 @@ import {
   VariantSelector,
 } from "@/shared/ui";
 
+import { calculateProductPrice } from "../lib/calculate-product-price";
+import { getAvailablePizzaTypes } from "../lib/get-available-pizza-types";
 import { getProductSizeOptions } from "../lib/get-product-size-options";
 import { getSelectedProductVariant } from "../lib/get-selected-product-variant";
 import { useProductConfiguration } from "../model/use-product-configuration";
@@ -44,9 +46,7 @@ export function ProductConfigurator({
   } = useProductConfiguration(defaultVariant);
 
   function handleChangeSize(value: number) {
-    const availableTypes = variants
-      .filter((item) => item.product_variants.size === value)
-      .map((item) => item.product_variants.pizzaType);
+    const availableTypes = getAvailablePizzaTypes(variants, value);
 
     setSize(value);
 
@@ -57,9 +57,7 @@ export function ProductConfigurator({
 
   const sizes = getProductSizeOptions(variants);
   const selectedProduct = getSelectedProductVariant(variants, size, pizzaType);
-  const availablePizzaTypes = variants
-    .filter((item) => item.product_variants.size === size)
-    .map((item) => item.product_variants.pizzaType);
+  const availablePizzaTypes = getAvailablePizzaTypes(variants, size);
 
   const pizzaTypes: VariantOption[] = [
     { name: "Традиционное", value: 1 },
@@ -69,18 +67,16 @@ export function ProductConfigurator({
     disabled: !availablePizzaTypes.includes(String(item.value)),
   }));
 
-  const selectedProductVariants = selectedProduct.product_variants;
+  const selectedProductVariant = selectedProduct.product_variants;
   const defaultVariantProduct = defaultVariant.products;
 
-  const productDetails = formatProductVariantDetails(selectedProductVariants);
+  const productDetails = formatProductVariantDetails(selectedProductVariant);
 
-  const totalPrice =
-    selectedProductVariants.price +
-    ingredients.reduce(
-      (acc, item) =>
-        selectedIngredientIds.has(item.id) ? acc + item.price : acc,
-      0,
-    );
+  const totalPrice = calculateProductPrice(
+    selectedProductVariant.price,
+    ingredients,
+    selectedIngredientIds,
+  );
 
   return (
     <div
@@ -91,13 +87,13 @@ export function ProductConfigurator({
     >
       {pizzaType !== null ? (
         <PizzaImage
-          imageUrl={selectedProductVariants.imageUrl}
+          imageUrl={selectedProductVariant.imageUrl}
           size={size}
           alt={selectedProduct.products.name}
         />
       ) : (
         <Image
-          src={selectedProductVariants.imageUrl}
+          src={selectedProductVariant.imageUrl}
           alt={selectedProduct.products.name}
           width={450}
           height={450}
