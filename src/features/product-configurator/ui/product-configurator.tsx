@@ -42,7 +42,7 @@ export function ProductConfigurator({
     setSelection,
     selectedIngredientIds,
     toggleIngredient,
-  } = useProductConfiguration(variants, defaultVariant);
+  } = useProductConfiguration(variants, defaultVariant, ingredients);
 
   function handleChangeSize(value: number) {
     const availableTypes = getAvailablePizzaTypes(variants, value);

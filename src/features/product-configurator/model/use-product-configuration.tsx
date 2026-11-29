@@ -2,15 +2,17 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useSet } from "react-use";
 
+import type { Ingredient } from "@/entities/ingredient";
 import type { ProductWithVariant } from "@/entities/product";
 
 import { getSelectedProductVariant } from "../lib/get-selected-product-variant";
+import { parseSelectedIngredientIds } from "../lib/parse-selected-ingredient-ids";
 
 export function useProductConfiguration(
   variants: readonly ProductWithVariant[],
   defaultVariant: ProductWithVariant,
+  ingredients: Ingredient[],
 ) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -33,13 +35,32 @@ export function useProductConfiguration(
     };
   });
 
-  const [selectedIngredientIds, { toggle: toggleIngredient }] = useSet(
-    new Set<number>(
-      searchParams.has("ingredients")
-        ? searchParams.get("ingredients")?.split(",").map(Number)
-        : [],
-    ),
-  );
+  const [selectedIngredientIds, setSelectedIngredientIds] = useState(() => {
+    if (!defaultVariant.products.allowAdditionalIngredients) {
+      return new Set<number>();
+    }
+
+    const availableIds = new Set(ingredients.map(({ id }) => id));
+
+    return parseSelectedIngredientIds(
+      searchParams.get("ingredients"),
+      availableIds,
+    );
+  });
+
+  const toggleIngredient = (id: number) => {
+    setSelectedIngredientIds((previousIds) => {
+      const nextIds = new Set(previousIds);
+
+      if (nextIds.has(id)) {
+        nextIds.delete(id);
+      } else {
+        nextIds.add(id);
+      }
+
+      return nextIds;
+    });
+  };
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
