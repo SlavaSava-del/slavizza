@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Slavizza
 
-## Getting Started
+Учебный fullstack-проект магазина пиццы на Next.js, TypeScript и PostgreSQL.
+В проекте есть каталог, поиск товаров и конфигуратор с выбором размера,
+теста и дополнительных ингредиентов.
 
-First, run the development server:
+## Запуск
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Понадобятся Node.js, pnpm и отдельная база PostgreSQL для разработки.
+Версия pnpm указана в `package.json`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Установи зависимости через `pnpm install`.
+2. Создай `.env` в корне проекта и укажи `DATABASE_URL` со строкой подключения
+   к базе для разработки.
+3. Примени миграции через `pnpm drizzle:migrate`.
+4. Если база пустая, заполни её демоданными через `pnpm drizzle:seed`.
+   Внимание: seed очищает таблицы перед заполнением. Используй его только
+   на отдельной базе, данные которой можно удалить.
+5. Запусти `pnpm dev` и открой `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Архитектура
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app` — маршруты Next.js, общие layout и HTTP-обработчики.
+- `src/widgets` — шапка, каталог и модальное окно товара.
+- `src/features` — поиск, панель фильтров и конфигуратор товара.
+- `src/entities` — товары, категории и ингредиенты.
+- `src/shared` — общие UI-компоненты, утилиты и инфраструктура базы данных.
 
-## Learn More
+`index.ts` — публичная точка входа модуля. Серверные запросы сущностей
+доступны через отдельный `server.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+Главная и маршрут `/product/[id]` используют общий layout с каталогом.
+Маршрут товара отображает модальное окно поверх каталога, в том числе
+при прямом открытии ссылки и перезагрузке.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Проверки
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `pnpm lint` — ESLint.
+- `pnpm typecheck` — проверка типов TypeScript.
+- `pnpm test` — запуск unit-тестов Vitest.
+- `pnpm build` — производственная сборка Next.js.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Unit-тесты лежат рядом с проверяемыми функциями в файлах `*.test.ts`.
