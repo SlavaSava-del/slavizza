@@ -38,25 +38,30 @@ export function ProductConfigurator({
 }: ProductConfiguratorProps) {
   const {
     size,
-    setSize,
     pizzaType,
-    setPizzaType,
+    setSelection,
     selectedIngredientIds,
     toggleIngredient,
-  } = useProductConfiguration(defaultVariant);
+  } = useProductConfiguration(variants, defaultVariant);
 
   function handleChangeSize(value: number) {
     const availableTypes = getAvailablePizzaTypes(variants, value);
 
-    setSize(value);
-
-    if (pizzaType && !availableTypes.includes(pizzaType)) {
-      setPizzaType(availableTypes[0] ?? null);
-    }
+    setSelection({
+      size: value,
+      pizzaType: availableTypes.includes(pizzaType)
+        ? pizzaType
+        : (availablePizzaTypes[0] ?? null),
+    });
   }
 
   const sizes = getProductSizeOptions(variants);
-  const selectedProduct = getSelectedProductVariant(variants, size, pizzaType);
+  const selectedProduct = getSelectedProductVariant(
+    variants,
+    size,
+    pizzaType,
+    defaultVariant,
+  );
   const availablePizzaTypes = getAvailablePizzaTypes(variants, size);
 
   const pizzaTypes: VariantOption[] = [
@@ -130,7 +135,9 @@ export function ProductConfigurator({
               <VariantSelector
                 items={pizzaTypes}
                 selectedValue={Number(pizzaType)}
-                onChange={(value) => setPizzaType(String(value))}
+                onChange={(value) =>
+                  setSelection({ size, pizzaType: String(value) })
+                }
               />
             )}
           </div>

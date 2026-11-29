@@ -6,7 +6,12 @@ import { useSet } from "react-use";
 
 import type { ProductWithVariant } from "@/entities/product";
 
-export function useProductConfiguration(defaultVariant: ProductWithVariant) {
+import { getSelectedProductVariant } from "../lib/get-selected-product-variant";
+
+export function useProductConfiguration(
+  variants: readonly ProductWithVariant[],
+  defaultVariant: ProductWithVariant,
+) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -14,12 +19,19 @@ export function useProductConfiguration(defaultVariant: ProductWithVariant) {
   const defaultSize = defaultVariant.product_variants.size;
   const defaultPizzaType = defaultVariant.product_variants.pizzaType;
 
-  const [size, setSize] = useState(
-    Number(searchParams.get("size")) || defaultSize,
-  );
-  const [pizzaType, setPizzaType] = useState(
-    searchParams.get("type") || defaultPizzaType,
-  );
+  const [{ size, pizzaType }, setSelection] = useState(() => {
+    const initialVariant = getSelectedProductVariant(
+      variants,
+      Number(searchParams.get("size")) || defaultSize,
+      searchParams.get("type") || defaultPizzaType,
+      defaultVariant,
+    );
+
+    return {
+      size: initialVariant.product_variants.size,
+      pizzaType: initialVariant.product_variants.pizzaType,
+    };
+  });
 
   const [selectedIngredientIds, { toggle: toggleIngredient }] = useSet(
     new Set<number>(
@@ -74,9 +86,8 @@ export function useProductConfiguration(defaultVariant: ProductWithVariant) {
 
   return {
     size,
-    setSize,
     pizzaType,
-    setPizzaType,
+    setSelection,
     selectedIngredientIds,
     toggleIngredient,
   };
