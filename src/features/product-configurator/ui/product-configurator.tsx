@@ -169,7 +169,7 @@ export function ProductConfigurator({
 
         <div className="p-6 bg-[#FCFCFC] z-30 rounded-br-3xl">
           <Button className="h-13.75 px-10 font-bold text-lg rounded-[18px] w-full">
-            Добавить в корзину за {totalPrice} ₽
+            Добавить в корзину за {totalPrice + " \u20BD"}
           </Button>
         </div>
       </div>

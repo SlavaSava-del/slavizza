@@ -130,6 +130,11 @@ button:hover {
   background: #dbdadd;
 }
 
+::selection {
+  background-color: #fcc644;
+  color: #000000;
+}
+
 @utility text-balance {
   text-wrap: balance;
 }

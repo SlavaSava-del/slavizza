@@ -1,0 +1,52 @@
+import { Trash2Icon } from "lucide-react";
+
+import {
+  CartCountButton,
+  CartItemImage,
+  CartItemInfo,
+  CartItemPrice,
+  CartItemProps,
+} from "@/entities/cart-item-details";
+import { cn } from "@/shared/lib/utils";
+
+interface Props extends CartItemProps {
+  className?: string;
+}
+
+export function CartItem({
+  id,
+  details,
+  imageUrl,
+  name,
+  price,
+  quantity,
+  disabled,
+  className,
+}: Props) {
+  return (
+    <div className={cn("flex gap-6 p-5 bg-white rounded-3xl", className)}>
+      <CartItemImage src={imageUrl} name={name} />
+
+      <div className="flex flex-col flex-1">
+        <CartItemInfo name={name} details={details} />
+
+        <hr className="my-3" />
+
+        <div className="flex items-center justify-between">
+          <CartCountButton value={quantity} />
+
+          <div className="flex items-center gap-2">
+            <CartItemPrice value={price} />
+
+            <button type="button" aria-label="Удалить продукт из корзины">
+              <Trash2Icon
+                size={18}
+                className="text-gray-400 transition-colors duration-200 cursor-pointer hover:text-primary"
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

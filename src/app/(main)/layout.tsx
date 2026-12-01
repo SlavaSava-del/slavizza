@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { CartButton } from "@/widgets/cart";
 import { Catalog } from "@/widgets/catalog";
 import { Header } from "@/widgets/header";
 
@@ -15,7 +16,7 @@ export default function MainLayout({
 }) {
   return (
     <main className="min-h-screen">
-      <Header />
+      <Header cartAction={<CartButton />} />
       <Catalog />
       {children}
     </main>

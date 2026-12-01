@@ -84,7 +84,7 @@ export function ProductCard({
 
       <div className="flex justify-between items-center mt-auto pt-4">
         <span className="text-[20px]">
-          {count !== 1 && "от"} <b>{price} ₽</b>
+          {count !== 1 && "от"} <b>{price + " \u20BD"}</b>
         </span>
 
         <Button variant="secondary" className="text-base font-bold">

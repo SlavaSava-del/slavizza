@@ -39,7 +39,9 @@ export function AdditionalIngredientOption({
 
       <span className="text-center font-bold text-xs">{name}</span>
 
-      <span className="text-center font-extrabold text-sm">{price} ₽</span>
+      <span className="text-center font-extrabold text-sm">
+        {price + " \u20BD"}
+      </span>
     </button>
   );
 }
