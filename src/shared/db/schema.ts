@@ -8,6 +8,12 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 
+export const user = pgTable("user", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  fullName: varchar("full_name").notNull(),
+  email: varchar("email").unique().notNull(),
+});
+
 export const categories = pgTable("categories", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   name: varchar("name").notNull().unique(),
@@ -51,8 +57,20 @@ export const ingredients = pgTable("ingredients", {
   imageUrl: varchar("image_url").notNull(),
 });
 
+export const cart = pgTable("cart", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  userId: integer("user_id")
+    .unique()
+    .references(() => user.id),
+  token: varchar("token").notNull(),
+  totalAmount: integer("total_amount").notNull().default(0),
+});
+
 export const cartItem = pgTable("cart_item", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  cartId: integer("cart_id")
+    .notNull()
+    .references(() => cart.id),
   productVariantId: integer("product_variant_id")
     .notNull()
     .references(() => productVariants.id),
@@ -74,10 +92,12 @@ export const cartItemsToIngredients = pgTable(
 
 export const relations = defineRelations(
   {
+    user,
     categories,
     products,
     ingredients,
     productVariants,
+    cart,
     cartItem,
     cartItemsToIngredients,
   },
@@ -115,10 +135,31 @@ export const relations = defineRelations(
         from: r.cartItem.id.through(r.cartItemsToIngredients.cartItemId),
         to: r.ingredients.id.through(r.cartItemsToIngredients.ingredientId),
       }),
+
+      cart: r.one.cart({
+        from: r.cartItem.cartId,
+        to: r.cart.id,
+      }),
     },
 
     ingredients: {
       cartItems: r.many.cartItem(),
+    },
+
+    cart: {
+      user: r.one.user({
+        from: r.cart.userId,
+        to: r.user.id,
+      }),
+
+      cartItems: r.many.cartItem(),
+    },
+
+    user: {
+      cart: r.one.cart({
+        from: r.user.id,
+        to: r.cart.userId,
+      }),
     },
   }),
 );

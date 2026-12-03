@@ -5,10 +5,12 @@ import { reset } from "drizzle-seed";
 import { Pool } from "pg";
 
 import {
+  cartData,
   categoriesData,
   ingredientsData,
   productsData,
   productVariantsData,
+  userData,
 } from "./constants";
 import * as schema from "./schema";
 
@@ -27,6 +29,8 @@ async function main() {
     sql`TRUNCATE TABLE categories, ingredients, products, product_variants RESTART IDENTITY CASCADE`,
   );
 
+  await db.insert(schema.user).values(userData);
+  await db.insert(schema.cart).values(cartData);
   await db.insert(schema.ingredients).values(ingredientsData);
   await db.insert(schema.categories).values(categoriesData);
   await db.insert(schema.products).values(productsData);

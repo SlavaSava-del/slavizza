@@ -1,9 +1,21 @@
 import {
+  CartInsert,
   CategoriesInsert,
   IngredientsInsert,
   ProductsInsert,
   ProductVariantsInsert,
+  UserInsert,
 } from "./types";
+
+export const userData: UserInsert[] = [
+  { fullName: "Олег Макаров", email: "oleg@makarov.ru" },
+  { fullName: "Константин Орлов", email: "konstantin@orlov.ru" },
+];
+
+export const cartData: CartInsert[] = [
+  { token: "111111", totalAmount: 0, userId: 1 },
+  { token: "222222", totalAmount: 0, userId: 2 },
+];
 
 export const categoriesData: CategoriesInsert[] = [
   {
