@@ -6,6 +6,8 @@ import { Pool } from "pg";
 
 import {
   cartData,
+  cartItemsData,
+  cartItemsToIngredientsData,
   categoriesData,
   ingredientsData,
   productsData,
@@ -26,19 +28,23 @@ async function main() {
   await reset(db, schema);
 
   await db.execute(
-    sql`TRUNCATE TABLE categories, ingredients, products, product_variants RESTART IDENTITY CASCADE`,
+    sql`TRUNCATE TABLE "user", categories, ingredients, products, product_variants, cart, cart_item, cart_items_to_ingredients RESTART IDENTITY CASCADE`,
   );
 
   await db.insert(schema.user).values(userData);
-  await db.insert(schema.cart).values(cartData);
   await db.insert(schema.ingredients).values(ingredientsData);
   await db.insert(schema.categories).values(categoriesData);
   await db.insert(schema.products).values(productsData);
   await db.insert(schema.productVariants).values(productVariantsData);
+  await db.insert(schema.cart).values(cartData);
+  await db.insert(schema.cartItem).values(cartItemsData);
+  await db
+    .insert(schema.cartItemsToIngredients)
+    .values(cartItemsToIngredientsData);
 
   await pool.end();
 }
 
 main().catch((e) => {
-  console.log("Ошибка при заполнении БД - " + e);
+  console.error("Ошибка при заполнении БД:", e);
 });

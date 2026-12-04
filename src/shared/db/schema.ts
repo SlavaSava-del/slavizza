@@ -5,6 +5,7 @@ import {
   pgTable,
   primaryKey,
   text,
+  timestamp,
   varchar,
 } from "drizzle-orm/pg-core";
 
@@ -12,6 +13,13 @@ export const user = pgTable("user", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   fullName: varchar("full_name").notNull(),
   email: varchar("email").unique().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
 });
 
 export const categories = pgTable("categories", {
@@ -34,6 +42,13 @@ export const products = pgTable("products", {
   isNew: boolean("is_new").notNull().default(false),
   isHit: boolean("is_hit").notNull().default(false),
   isSuperPrice: boolean("is_super_price").notNull().default(false),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
 });
 
 export const productVariants = pgTable("product_variants", {
@@ -48,6 +63,13 @@ export const productVariants = pgTable("product_variants", {
   productId: integer("product_id")
     .notNull()
     .references(() => products.id),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
 });
 
 export const ingredients = pgTable("ingredients", {
@@ -55,6 +77,13 @@ export const ingredients = pgTable("ingredients", {
   name: varchar("name").notNull(),
   price: integer("price").notNull(),
   imageUrl: varchar("image_url").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
 });
 
 export const cart = pgTable("cart", {
@@ -62,8 +91,15 @@ export const cart = pgTable("cart", {
   userId: integer("user_id")
     .unique()
     .references(() => user.id),
-  token: varchar("token").notNull(),
+  token: varchar("token").unique().notNull(),
   totalAmount: integer("total_amount").notNull().default(0),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
 });
 
 export const cartItem = pgTable("cart_item", {
@@ -75,6 +111,13 @@ export const cartItem = pgTable("cart_item", {
     .notNull()
     .references(() => productVariants.id),
   quantity: integer("quantity").notNull().default(1),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
 });
 
 export const cartItemsToIngredients = pgTable(
@@ -86,6 +129,13 @@ export const cartItemsToIngredients = pgTable(
     ingredientId: integer("ingredient_id")
       .notNull()
       .references(() => ingredients.id),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
   },
   (t) => [primaryKey({ columns: [t.cartItemId, t.ingredientId] })],
 );

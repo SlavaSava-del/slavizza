@@ -1,5 +1,8 @@
 import {
   CartInsert,
+  CartItem,
+  CartItemInsert,
+  CartItemsToIngredientsDataInsert,
   CategoriesInsert,
   IngredientsInsert,
   ProductsInsert,
@@ -15,6 +18,21 @@ export const userData: UserInsert[] = [
 export const cartData: CartInsert[] = [
   { token: "111111", totalAmount: 0, userId: 1 },
   { token: "222222", totalAmount: 0, userId: 2 },
+];
+
+export const cartItemsData: CartItemInsert[] = [
+  { cartId: 1, productVariantId: 5, quantity: 1 },
+  { cartId: 1, productVariantId: 8, quantity: 1 },
+  { cartId: 1, productVariantId: 6, quantity: 1 },
+];
+
+export const cartItemsToIngredientsData: CartItemsToIngredientsDataInsert[] = [
+  { cartItemId: 1, ingredientId: 2 },
+  { cartItemId: 1, ingredientId: 3 },
+  { cartItemId: 1, ingredientId: 4 },
+  { cartItemId: 2, ingredientId: 1 },
+  { cartItemId: 2, ingredientId: 6 },
+  { cartItemId: 2, ingredientId: 4 },
 ];
 
 export const categoriesData: CategoriesInsert[] = [
