@@ -1,6 +1,5 @@
 import {
   CartInsert,
-  CartItem,
   CartItemInsert,
   CartItemsToIngredientsDataInsert,
   CategoriesInsert,

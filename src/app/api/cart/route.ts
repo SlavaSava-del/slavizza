@@ -1,5 +1,6 @@
-import { db } from "@/shared/db";
 import { NextRequest, NextResponse } from "next/server";
+
+import { db } from "@/shared/db";
 
 export async function GET(request: NextRequest) {
   const userId = 1;

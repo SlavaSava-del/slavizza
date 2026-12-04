@@ -1,8 +1,8 @@
 import type { Products, ProductVariants } from "@/shared/db/types";
 
-export type Product = Products;
+export type Product = Omit<Products, "createdAt" | "updatedAt">;
 
-export type ProductVariant = ProductVariants;
+export type ProductVariant = Omit<ProductVariants, "createdAt" | "updatedAt">;
 
 export type ProductWithVariant = {
   products: Product;

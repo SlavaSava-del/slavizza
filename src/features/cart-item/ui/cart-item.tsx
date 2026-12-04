@@ -1,9 +1,11 @@
 import { Trash2Icon } from "lucide-react";
+
 import { cn } from "@/shared/lib/utils";
+
 import { CartItemProps } from "../model/types";
+import { CartCountButton } from "./cart-count-button";
 import { CartItemImage } from "./cart-item-image";
 import { CartItemInfo } from "./cart-item-info";
-import { CartCountButton } from "./cart-count-button";
 import { CartItemPrice } from "./cart-item-price";
 
 interface Props extends CartItemProps {
