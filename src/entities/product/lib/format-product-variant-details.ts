@@ -1,12 +1,15 @@
-import { ProductVariant } from "@/entities/product";
-
-export function formatProductVariantDetails(variant: ProductVariant): string {
-  const details = [`${variant.size} ${variant.sizeUnit}`];
+export function formatProductVariantDetails(
+  size: number,
+  sizeUnit: string,
+  pizzaType: string | null,
+  weight: number | null,
+): string {
+  const details = [`${size} ${sizeUnit}`];
 
   const doughType =
-    variant.pizzaType === "1"
+    pizzaType === "1"
       ? "традиционное тесто"
-      : variant.pizzaType === "2"
+      : pizzaType === "2"
         ? "тонкое тесто"
         : null;
 
@@ -14,8 +17,8 @@ export function formatProductVariantDetails(variant: ProductVariant): string {
     details.push(doughType);
   }
 
-  if (variant.weight !== null) {
-    details.push(`${variant.weight} г`);
+  if (weight !== null) {
+    details.push(`${weight} г`);
   }
 
   return details.join(", ");

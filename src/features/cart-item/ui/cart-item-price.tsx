@@ -7,7 +7,7 @@ interface CartItemPriceProps {
 
 export function CartItemPrice({ value, className }: CartItemPriceProps) {
   return (
-    <p className={cn("font-semibold text-lg", className)}>
+    <p className={cn("font-bold text-lg", className)}>
       {String(value) + " \u20BD"}
     </p>
   );

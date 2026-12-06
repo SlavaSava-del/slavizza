@@ -75,7 +75,12 @@ export function ProductConfigurator({
   const selectedProductVariant = selectedProduct.product_variants;
   const defaultVariantProduct = defaultVariant.products;
 
-  const productDetails = formatProductVariantDetails(selectedProductVariant);
+  const productDetails = formatProductVariantDetails(
+    selectedProductVariant.size,
+    selectedProductVariant.sizeUnit,
+    selectedProductVariant.pizzaType,
+    selectedProductVariant.weight,
+  );
 
   const totalPrice = calculateProductPrice(
     selectedProductVariant.price,

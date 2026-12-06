@@ -11,10 +11,10 @@ export function CartItemInfo({ name, details, className }: CartItemInfoProps) {
   return (
     <div className={cn("", className)}>
       <div className="flex items-center justify-between mb-1">
-        <Title size="sm" text={name} className="font-bold flex-1 leading-6" />
+        <Title size="base" text={name} className="font-bold flex-1 leading-6" />
       </div>
 
-      {details && <p className="text-sm text-gray-400 w-[90%]">{details}</p>}
+      {details && <p className="text-xs text-gray-400 w-[90%]">{details}</p>}
     </div>
   );
 }

@@ -68,9 +68,9 @@ export function ProductModalShell({ children }: ProductModalShellProps) {
           type="button"
           aria-label="Закрыть окно настройки товара"
           onClick={() => router.push("/", { scroll: false })}
-          className="absolute top-0.5 p-3 -right-17 bg-white transition-all duration-200 rounded-full hover:bg-[#F9FAFB]"
+          className="absolute top-0.5 p-2 -right-17 bg-white transition-all duration-200 rounded-full hover:bg-[#F9FAFB] hover:-translate-y-0.5"
         >
-          <X aria-hidden="true" />
+          <X aria-hidden="true" color="#D1D5DB" size={35} strokeWidth={1.2} />
         </button>
       </div>
     </div>
