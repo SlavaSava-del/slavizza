@@ -12,13 +12,24 @@ export function CartContent() {
   const totalAmount = useCartStore((state) => state.totalAmount);
   const cartItems = useCartStore((state) => state.cartItems);
   const fetchCartItems = useCartStore((state) => state.fetchCartItems);
+  const updateItemQuantity = useCartStore((state) => state.updateItemQuantity);
 
   useEffect(() => {
     void fetchCartItems();
-  }, [fetchCartItems]);
+  }, []);
 
   if (!cartItems.length) {
     return <CartEmpty />;
+  }
+
+  function onClickCountButton(
+    itemId: number,
+    quantity: number,
+    type: "plus" | "minus",
+  ) {
+    const newQuantity = type === "plus" ? quantity + 1 : quantity - 1;
+
+    updateItemQuantity(itemId, newQuantity);
   }
 
   return (
@@ -45,6 +56,9 @@ export function CartContent() {
             name={item.name}
             price={item.price}
             quantity={item.quantity}
+            onClickCountButton={(type: "plus" | "minus") =>
+              onClickCountButton(item.id, item.quantity, type)
+            }
           />
         ))}
       </div>

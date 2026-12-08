@@ -9,6 +9,7 @@ import { CartItemInfo } from "./cart-item-info";
 import { CartItemPrice } from "./cart-item-price";
 
 interface Props extends CartItemProps {
+  onClickCountButton: (type: "plus" | "minus") => void;
   className?: string;
 }
 
@@ -20,6 +21,7 @@ export function CartItem({
   price,
   quantity,
   disabled,
+  onClickCountButton,
   className,
 }: Props) {
   return (
@@ -32,7 +34,7 @@ export function CartItem({
         <hr className="my-3" />
 
         <div className="flex items-center justify-between">
-          <CartCountButton value={quantity} />
+          <CartCountButton onClick={onClickCountButton} value={quantity} />
 
           <div className="flex items-center gap-2">
             <CartItemPrice value={price} />

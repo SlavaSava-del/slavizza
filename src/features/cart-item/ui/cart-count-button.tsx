@@ -4,7 +4,7 @@ import { CountIconButton } from "./count-icon-button";
 
 interface CartCountButtonProps {
   value: number;
-  onClick?: (type: "plus" | "minus") => void;
+  onClick: (type: "plus" | "minus") => void;
   className?: string;
 }
 
@@ -21,7 +21,7 @@ export function CartCountButton({
       )}
     >
       <CountIconButton
-        onClick={() => onClick?.("minus")}
+        onClick={() => onClick("minus")}
         disabled={value === 1}
         type="minus"
       />
@@ -29,7 +29,7 @@ export function CartCountButton({
       <b className="text-md">{value}</b>
 
       <CountIconButton
-        onClick={() => onClick?.("plus")}
+        onClick={() => onClick("plus")}
         type="plus"
         disabled={value >= 99}
       />

@@ -21,7 +21,11 @@ export function prepareCartSummary(
     quantity: item.quantity,
     name: item.productVariant.product.name,
     imageUrl: item.productVariant.imageUrl,
-    price: calculateProductPrice(item.productVariant.price, item.ingredients),
+    price: calculateProductPrice(
+      item.productVariant.price,
+      item.ingredients,
+      item.quantity,
+    ),
     size: item.productVariant.size,
     sizeUnit: item.productVariant.sizeUnit,
     weight: item.productVariant.weight,
@@ -30,7 +34,7 @@ export function prepareCartSummary(
   }));
 
   const totalAmount = cartItems.reduce((acc, item) => {
-    return acc + item.price * item.quantity;
+    return acc + item.price;
   }, 0);
 
   return {
