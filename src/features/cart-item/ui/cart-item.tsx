@@ -10,11 +10,11 @@ import { CartItemPrice } from "./cart-item-price";
 
 interface Props extends CartItemProps {
   onClickCountButton: (type: "plus" | "minus") => void;
+  onClickRemove: () => void;
   className?: string;
 }
 
 export function CartItem({
-  id,
   details,
   imageUrl,
   name,
@@ -22,6 +22,7 @@ export function CartItem({
   quantity,
   disabled,
   onClickCountButton,
+  onClickRemove,
   className,
 }: Props) {
   return (
@@ -41,6 +42,7 @@ export function CartItem({
 
             <button type="button" aria-label="Удалить продукт из корзины">
               <Trash2Icon
+                onClick={onClickRemove}
                 size={18}
                 className="text-gray-400 transition-colors duration-200 cursor-pointer hover:text-primary"
               />

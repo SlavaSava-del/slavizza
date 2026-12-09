@@ -1,0 +1,1 @@
+ALTER TABLE "cart_items_to_ingredients" DROP CONSTRAINT "cart_items_to_ingredients_cart_item_id_cart_item_id_fkey", ADD CONSTRAINT "cart_items_to_ingredients_cart_item_id_cart_item_id_fkey" FOREIGN KEY ("cart_item_id") REFERENCES "cart_item"("id") ON DELETE CASCADE;

@@ -1,6 +1,6 @@
 import { db } from "@/shared/db";
 import { cart, cartItem } from "@/shared/db/schema";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { type NextRequest, NextResponse } from "next/server";
 import { getCart } from "../get-cart";
 
@@ -59,6 +59,44 @@ export async function PATCH(
     .returning({ id: cartItem.id });
 
   if (!updatedItem) {
+    return NextResponse.json({ error: "Позиция не найдена" }, { status: 404 });
+  }
+
+  const updatedCart = await getCart(token);
+
+  return NextResponse.json(updatedCart ?? null);
+}
+
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const { id } = await params;
+  const itemId = Number(id);
+
+  if (!/^\d+$/.test(id) || itemId < 1 || itemId > 2_147_483_647) {
+    return NextResponse.json({ error: "Неверный ID" }, { status: 400 });
+  }
+
+  const token = request.cookies.get("cart-token")?.value;
+
+  if (!token) {
+    return NextResponse.json({ error: "Корзина не найдена" }, { status: 404 });
+  }
+
+  const currentCartIds = db
+    .select({ id: cart.id })
+    .from(cart)
+    .where(eq(cart.token, token));
+
+  const [deletedItem] = await db
+    .delete(cartItem)
+    .where(
+      and(eq(cartItem.id, itemId), inArray(cartItem.cartId, currentCartIds)),
+    )
+    .returning({ id: cartItem.id });
+
+  if (!deletedItem) {
     return NextResponse.json({ error: "Позиция не найдена" }, { status: 404 });
   }
 

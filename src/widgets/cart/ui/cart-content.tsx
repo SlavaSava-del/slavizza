@@ -13,6 +13,7 @@ export function CartContent() {
   const cartItems = useCartStore((state) => state.cartItems);
   const fetchCartItems = useCartStore((state) => state.fetchCartItems);
   const updateItemQuantity = useCartStore((state) => state.updateItemQuantity);
+  const removeCartItem = useCartStore((state) => state.removeCartItem);
 
   useEffect(() => {
     void fetchCartItems();
@@ -59,6 +60,7 @@ export function CartContent() {
             onClickCountButton={(type: "plus" | "minus") =>
               onClickCountButton(item.id, item.quantity, type)
             }
+            onClickRemove={() => removeCartItem(item.id)}
           />
         ))}
       </div>

@@ -125,7 +125,7 @@ export const cartItemsToIngredients = pgTable(
   {
     cartItemId: integer("cart_item_id")
       .notNull()
-      .references(() => cartItem.id),
+      .references(() => cartItem.id, { onDelete: "cascade" }),
     ingredientId: integer("ingredient_id")
       .notNull()
       .references(() => ingredients.id),
