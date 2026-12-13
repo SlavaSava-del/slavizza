@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
+import { addToCart } from "@/entities/cart";
 import { Ingredient } from "@/entities/ingredient";
 import {
   formatProductVariantDetails,
@@ -22,8 +24,6 @@ import { getProductSizeOptions } from "../lib/get-product-size-options";
 import { getSelectedProductVariant } from "../lib/get-selected-product-variant";
 import { useProductConfiguration } from "../model/use-product-configuration";
 import { AdditionalIngredientOption } from "./additional-ingredient-option";
-import { useCartStore } from "@/entities/cart";
-import { useRouter } from "next/navigation";
 
 interface ProductConfiguratorProps {
   variants: ProductWithVariant[];
@@ -45,7 +45,6 @@ export function ProductConfigurator({
     selectedIngredientIds,
     toggleIngredient,
   } = useProductConfiguration(variants, defaultVariant, ingredients);
-  const addCartItem = useCartStore((state) => state.addCartItem);
   const router = useRouter();
 
   function handleChangeSize(value: number) {
@@ -179,7 +178,7 @@ export function ProductConfigurator({
         <div className="p-6 bg-[#FCFCFC] z-30 rounded-br-3xl">
           <Button
             onClick={() => {
-              addCartItem({
+              addToCart({
                 productVariantId: selectedProductVariant.id,
                 ingredients: [...selectedIngredientIds],
               });

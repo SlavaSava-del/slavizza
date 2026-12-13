@@ -1,65 +1,55 @@
 import { create, StateCreator } from "zustand";
 
+import { addCartItem } from "../api/add-cart-item";
 import { changeItemQuantity } from "../api/change-item-quantity";
 import { deleteItem } from "../api/delete-item";
 import { fetchCart } from "../api/fetch-cart";
 import { prepareCartSummary } from "../lib/prepare-cart-summary";
-import { CartState, CreateCartItem } from "./types";
-import { addCartItem } from "../api/add-cart-item";
+import { CartState, CreateCartItem, UserCart } from "./types";
 
-const cartStore: StateCreator<CartState> = (set) => ({
-  loading: false,
-  error: false,
-  cartItems: [],
-  totalAmount: 0,
+const cartStore: StateCreator<CartState> = (set) => {
+  async function runCartRequest(request: () => Promise<UserCart | null>) {
+    set({ loading: true, error: false });
 
-  fetchCartItems: async () => {
     try {
-      set({ loading: true, error: false });
-      const data = await fetchCart();
+      const data = await request();
       set(prepareCartSummary(data));
-    } catch (error) {
+    } catch {
       set({ error: true });
     } finally {
       set({ loading: false });
     }
-  },
+  }
 
-  updateItemQuantity: async (itemId: number, quantity: number) => {
-    try {
-      set({ loading: true, error: false });
-      const data = await changeItemQuantity(itemId, quantity);
-      set(prepareCartSummary(data));
-    } catch (error) {
-      set({ error: true });
-    } finally {
-      set({ loading: false });
-    }
-  },
+  return {
+    loading: false,
+    error: false,
+    cartItems: [],
+    totalAmount: 0,
 
-  addCartItem: async (values: CreateCartItem) => {
-    try {
-      set({ loading: true, error: false });
-      const data = await addCartItem(values);
-      set(prepareCartSummary(data));
-    } catch (error) {
-      set({ error: true });
-    } finally {
-      set({ loading: false });
-    }
-  },
+    fetchCartItems: async () => runCartRequest(fetchCart),
 
-  removeCartItem: async (itemId: number) => {
-    try {
-      set({ loading: true, error: false });
-      const data = await deleteItem(itemId);
-      set(prepareCartSummary(data));
-    } catch (error) {
-      set({ error: true });
-    } finally {
-      set({ loading: false });
-    }
-  },
-});
+    updateItemQuantity: async (itemId: number, quantity: number) =>
+      runCartRequest(() => changeItemQuantity(itemId, quantity)),
 
-export const useCartStore = create<CartState>()(cartStore);
+    addCartItem: async (values: CreateCartItem) =>
+      runCartRequest(() => addCartItem(values)),
+
+    removeCartItem: async (itemId: number) =>
+      runCartRequest(() => deleteItem(itemId)),
+  };
+};
+
+const useCartStore = create<CartState>()(cartStore);
+
+export const useGetTotalAmount = () =>
+  useCartStore((state) => state.totalAmount);
+export const useGetCartItems = () => useCartStore((state) => state.cartItems);
+
+export const fetchCartItems = () => useCartStore.getState().fetchCartItems();
+export const updateItemQuantity = (itemId: number, quantity: number) =>
+  useCartStore.getState().updateItemQuantity(itemId, quantity);
+export const addToCart = (values: CreateCartItem) =>
+  useCartStore.getState().addCartItem(values);
+export const removeCartItem = (itemId: number) =>
+  useCartStore.getState().removeCartItem(itemId);

@@ -4,7 +4,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { db } from "@/shared/db";
 import { cart, cartItem } from "@/shared/db/schema";
 
-import { getCart } from "../get-cart";
+import { updateCartTotal } from "../update-cart-total";
 
 function isUpdateQuantityBody(value: unknown): value is { quantity: number } {
   if (typeof value !== "object" || value === null || !("quantity" in value)) {
@@ -64,7 +64,7 @@ export async function PATCH(
     return NextResponse.json({ error: "Позиция не найдена" }, { status: 404 });
   }
 
-  const updatedCart = await getCart(token);
+  const updatedCart = await updateCartTotal(token);
 
   return NextResponse.json(updatedCart ?? null);
 }
@@ -102,7 +102,7 @@ export async function DELETE(
     return NextResponse.json({ error: "Позиция не найдена" }, { status: 404 });
   }
 
-  const updatedCart = await getCart(token);
+  const updatedCart = await updateCartTotal(token);
 
   return NextResponse.json(updatedCart ?? null);
 }

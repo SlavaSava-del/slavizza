@@ -2,7 +2,13 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
 
-import { useCartStore } from "@/entities/cart";
+import {
+  fetchCartItems,
+  removeCartItem,
+  updateItemQuantity,
+  useGetCartItems,
+  useGetTotalAmount,
+} from "@/entities/cart";
 import { CartItem } from "@/features/cart-item";
 import { Button, Title } from "@/shared/ui";
 
@@ -10,15 +16,12 @@ import { formatCartItemDetails } from "../lib/format-cart-item-details";
 import { CartEmpty } from "./cart-empty";
 
 export function CartContent() {
-  const totalAmount = useCartStore((state) => state.totalAmount);
-  const cartItems = useCartStore((state) => state.cartItems);
-  const fetchCartItems = useCartStore((state) => state.fetchCartItems);
-  const updateItemQuantity = useCartStore((state) => state.updateItemQuantity);
-  const removeCartItem = useCartStore((state) => state.removeCartItem);
+  const totalAmount = useGetTotalAmount();
+  const cartItems = useGetCartItems();
 
   useEffect(() => {
     void fetchCartItems();
-  }, [fetchCartItems]);
+  }, []);
 
   if (!cartItems.length) {
     return <CartEmpty />;

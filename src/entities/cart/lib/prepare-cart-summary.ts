@@ -33,12 +33,8 @@ export function prepareCartSummary(
     ingredients: item.ingredients,
   }));
 
-  const totalAmount = cartItems.reduce((acc, item) => {
-    return acc + item.price;
-  }, 0);
-
   return {
     cartItems,
-    totalAmount,
+    totalAmount: cart.totalAmount,
   };
 }

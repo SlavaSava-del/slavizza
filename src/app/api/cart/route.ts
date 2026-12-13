@@ -11,6 +11,7 @@ import {
 
 import { findOrCreateCart } from "./find-or-create-cart";
 import { getCart } from "./get-cart";
+import { updateCartTotal } from "./update-cart-total";
 
 function isDatabaseId(value: unknown): value is number {
   return (
@@ -157,7 +158,7 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  const updatedUserCart = await getCart(userCart.token);
+  const updatedUserCart = await updateCartTotal(userCart.token);
 
   const response = NextResponse.json(updatedUserCart);
   response.cookies.set("cart-token", userCart.token);
