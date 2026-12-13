@@ -8,12 +8,15 @@ import { Button } from "@/shared/ui";
 
 import { CartContent } from "./cart-content";
 import { CartShell } from "./cart-shell";
+import { useGetQuantity, useGetTotalAmount } from "@/entities/cart";
 
 interface CartButtonProps {
   className?: string;
 }
 
 export function CartButton({ className }: CartButtonProps) {
+  const totalAmount = useGetTotalAmount();
+  const quantity = useGetQuantity();
   const [isOpenDrawer, setIsOpenDrawer] = useState(false);
 
   return (
@@ -22,11 +25,13 @@ export function CartButton({ className }: CartButtonProps) {
         onClick={() => setIsOpenDrawer(true)}
         className={cn("group relative", className)}
       >
-        <b>520 {"\u20BD"}</b>
+        <b>
+          {totalAmount} {"\u20BD"}
+        </b>
         <span className="h-full w-px bg-white/30 mx-3" />
         <div className="flex items-center gap-1 transition duration-300 group-hover:opacity-0">
           <ShoppingCart size={16} className="relative" strokeWidth={2} />
-          <b>3</b>
+          <b>{quantity}</b>
         </div>
         <ArrowRight
           size={20}

@@ -7,6 +7,7 @@ import {
   removeCartItem,
   updateItemQuantity,
   useGetCartItems,
+  useGetQuantity,
   useGetTotalAmount,
 } from "@/entities/cart";
 import { CartItem } from "@/features/cart-item";
@@ -18,6 +19,7 @@ import { CartEmpty } from "./cart-empty";
 export function CartContent() {
   const totalAmount = useGetTotalAmount();
   const cartItems = useGetCartItems();
+  const quantity = useGetQuantity();
 
   useEffect(() => {
     void fetchCartItems();
@@ -41,7 +43,7 @@ export function CartContent() {
     <div className="flex flex-col justify-between w-full h-full">
       <Title
         size="sm"
-        text={`${cartItems.length} товара на ${totalAmount} \u20BD`}
+        text={`${quantity} товара на ${totalAmount} \u20BD`}
         className="font-bold p-4"
       />
 

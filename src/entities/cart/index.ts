@@ -6,5 +6,6 @@ export {
   updateItemQuantity,
   useGetCartItems,
   useGetTotalAmount,
+  useGetQuantity,
 } from "./model/cart";
 export type { UserCart } from "./model/types";

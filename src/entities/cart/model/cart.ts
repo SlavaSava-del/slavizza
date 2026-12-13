@@ -45,6 +45,10 @@ const useCartStore = create<CartState>()(cartStore);
 export const useGetTotalAmount = () =>
   useCartStore((state) => state.totalAmount);
 export const useGetCartItems = () => useCartStore((state) => state.cartItems);
+export const useGetQuantity = () =>
+  useCartStore((state) =>
+    state.cartItems.reduce((acc, item) => acc + item.quantity, 0),
+  );
 
 export const fetchCartItems = () => useCartStore.getState().fetchCartItems();
 export const updateItemQuantity = (itemId: number, quantity: number) =>
