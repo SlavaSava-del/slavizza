@@ -24,7 +24,12 @@ describe("formatProductVariantDetails", () => {
   it("форматирует характеристики традиционной пиццы", () => {
     const variant = createProductVariant();
 
-    const result = formatProductVariantDetails(variant);
+    const result = formatProductVariantDetails(
+      variant.size,
+      variant.sizeUnit,
+      variant.pizzaType,
+      variant.weight,
+    );
 
     expect(result).toBe("30 см, традиционное тесто, 580 г");
   });
@@ -35,7 +40,12 @@ describe("formatProductVariantDetails", () => {
       weight: 480,
     });
 
-    const result = formatProductVariantDetails(variant);
+    const result = formatProductVariantDetails(
+      variant.size,
+      variant.sizeUnit,
+      variant.pizzaType,
+      variant.weight,
+    );
 
     expect(result).toBe("30 см, тонкое тесто, 480 г");
   });
@@ -48,7 +58,12 @@ describe("formatProductVariantDetails", () => {
       weight: 300,
     });
 
-    const result = formatProductVariantDetails(variant);
+    const result = formatProductVariantDetails(
+      variant.size,
+      variant.sizeUnit,
+      variant.pizzaType,
+      variant.weight,
+    );
 
     expect(result).toBe("300 мл, 300 г");
   });
@@ -61,7 +76,12 @@ describe("formatProductVariantDetails", () => {
       size: 1,
     });
 
-    const result = formatProductVariantDetails(variant);
+    const result = formatProductVariantDetails(
+      variant.size,
+      variant.sizeUnit,
+      variant.pizzaType,
+      variant.weight,
+    );
 
     expect(result).toBe("1 шт");
   });

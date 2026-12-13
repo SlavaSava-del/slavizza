@@ -1,6 +1,7 @@
+import Image from "next/image";
+
 import { cn } from "@/shared/lib/utils";
 import { Title } from "@/shared/ui";
-import Image from "next/image";
 
 interface CartEmptyProps {
   className?: string;

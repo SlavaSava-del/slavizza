@@ -22,6 +22,8 @@ import { getProductSizeOptions } from "../lib/get-product-size-options";
 import { getSelectedProductVariant } from "../lib/get-selected-product-variant";
 import { useProductConfiguration } from "../model/use-product-configuration";
 import { AdditionalIngredientOption } from "./additional-ingredient-option";
+import { useCartStore } from "@/entities/cart";
+import { useRouter } from "next/navigation";
 
 interface ProductConfiguratorProps {
   variants: ProductWithVariant[];
@@ -43,6 +45,8 @@ export function ProductConfigurator({
     selectedIngredientIds,
     toggleIngredient,
   } = useProductConfiguration(variants, defaultVariant, ingredients);
+  const addCartItem = useCartStore((state) => state.addCartItem);
+  const router = useRouter();
 
   function handleChangeSize(value: number) {
     const availableTypes = getAvailablePizzaTypes(variants, value);
@@ -173,7 +177,17 @@ export function ProductConfigurator({
         </div>
 
         <div className="p-6 bg-[#FCFCFC] z-30 rounded-br-3xl">
-          <Button className="h-13.75 px-10 font-bold text-lg rounded-[18px] w-full">
+          <Button
+            onClick={() => {
+              addCartItem({
+                productVariantId: selectedProductVariant.id,
+                ingredients: [...selectedIngredientIds],
+              });
+
+              router.push("/", { scroll: false });
+            }}
+            className="h-13.75 px-10 font-bold text-lg rounded-[18px] w-full"
+          >
             Добавить в корзину за {totalPrice + " \u20BD"}
           </Button>
         </div>

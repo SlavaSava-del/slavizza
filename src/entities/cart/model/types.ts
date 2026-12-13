@@ -36,6 +36,11 @@ export interface CartState {
 
   fetchCartItems: () => Promise<void>;
   updateItemQuantity: (id: number, quantity: number) => Promise<void>;
-  addCartItem: (values: any) => Promise<void>;
+  addCartItem: (values: CreateCartItem) => Promise<void>;
   removeCartItem: (id: number) => Promise<void>;
+}
+
+export interface CreateCartItem {
+  productVariantId: number;
+  ingredients: number[];
 }

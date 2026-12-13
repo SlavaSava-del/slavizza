@@ -1,0 +1,30 @@
+import "server-only";
+
+import { randomUUID } from "node:crypto";
+
+import { db } from "@/shared/db";
+import { cart } from "@/shared/db/schema";
+import { Cart } from "@/shared/db/types";
+
+export async function findOrCreateCart(token?: string): Promise<Cart> {
+  if (token) {
+    const existingCart = await db.query.cart.findFirst({
+      where: {
+        token,
+      },
+    });
+
+    if (existingCart) return existingCart;
+  }
+
+  const [newCart] = await db
+    .insert(cart)
+    .values({ token: randomUUID() })
+    .returning();
+
+  if (!newCart) {
+    throw new Error("Не удалось создать корзину");
+  }
+
+  return newCart;
+}

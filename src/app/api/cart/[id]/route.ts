@@ -1,7 +1,9 @@
-import { db } from "@/shared/db";
-import { cart, cartItem } from "@/shared/db/schema";
 import { and, eq, inArray } from "drizzle-orm";
 import { type NextRequest, NextResponse } from "next/server";
+
+import { db } from "@/shared/db";
+import { cart, cartItem } from "@/shared/db/schema";
+
 import { getCart } from "../get-cart";
 
 function isUpdateQuantityBody(value: unknown): value is { quantity: number } {

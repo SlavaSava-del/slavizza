@@ -1,11 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useEffect } from "react";
 
+import { useCartStore } from "@/entities/cart";
 import { CartItem } from "@/features/cart-item";
 import { Button, Title } from "@/shared/ui";
-import { useCartStore } from "@/entities/cart";
+
 import { formatCartItemDetails } from "../lib/format-cart-item-details";
-import { useEffect } from "react";
 import { CartEmpty } from "./cart-empty";
 
 export function CartContent() {
@@ -17,7 +18,7 @@ export function CartContent() {
 
   useEffect(() => {
     void fetchCartItems();
-  }, []);
+  }, [fetchCartItems]);
 
   if (!cartItems.length) {
     return <CartEmpty />;
@@ -41,7 +42,7 @@ export function CartContent() {
         className="font-bold p-4"
       />
 
-      <div className="overflow-auto flex-1 flex flex-col gap-3 modal-scrollbar mx-3">
+      <div className="overflow-auto flex-1 flex flex-col gap-3 modal-scrollbar mx-3 pb-8">
         {cartItems.map((item) => (
           <CartItem
             id={item.id}
