@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
-import { addToCart } from "@/entities/cart";
+import { addToCart, useCartLoading } from "@/entities/cart";
 import { Ingredient } from "@/entities/ingredient";
 import {
   formatProductVariantDetails,
@@ -24,6 +24,7 @@ import { getProductSizeOptions } from "../lib/get-product-size-options";
 import { getSelectedProductVariant } from "../lib/get-selected-product-variant";
 import { useProductConfiguration } from "../model/use-product-configuration";
 import { AdditionalIngredientOption } from "./additional-ingredient-option";
+import { LoaderCircle } from "lucide-react";
 
 interface ProductConfiguratorProps {
   variants: ProductWithVariant[];
@@ -38,6 +39,8 @@ export function ProductConfigurator({
   defaultVariant,
   className,
 }: ProductConfiguratorProps) {
+  const addLoading = useCartLoading("add");
+  const router = useRouter();
   const {
     size,
     pizzaType,
@@ -45,7 +48,6 @@ export function ProductConfigurator({
     selectedIngredientIds,
     toggleIngredient,
   } = useProductConfiguration(variants, defaultVariant, ingredients);
-  const router = useRouter();
 
   function handleChangeSize(value: number) {
     const availableTypes = getAvailablePizzaTypes(variants, value);
@@ -56,6 +58,15 @@ export function ProductConfigurator({
         ? pizzaType
         : (availablePizzaTypes[0] ?? null),
     });
+  }
+
+  async function onAddCartItem(id: number, ingredientIds: Set<number>) {
+    await addToCart({
+      productVariantId: id,
+      ingredients: [...ingredientIds],
+    });
+
+    router.push("/", { scroll: false });
   }
 
   const sizes = getProductSizeOptions(variants);
@@ -177,17 +188,28 @@ export function ProductConfigurator({
 
         <div className="p-6 bg-[#FCFCFC] z-30 rounded-br-3xl">
           <Button
-            onClick={() => {
-              addToCart({
-                productVariantId: selectedProductVariant.id,
-                ingredients: [...selectedIngredientIds],
-              });
-
-              router.push("/", { scroll: false });
-            }}
-            className="h-13.75 px-10 font-bold text-lg rounded-[18px] w-full"
+            disabled={addLoading}
+            onClick={() =>
+              onAddCartItem(selectedProductVariant.id, selectedIngredientIds)
+            }
+            className={cn(
+              "h-13.75 px-10 font-bold text-lg rounded-[18px] w-full disabled:bg-primary!",
+              addLoading &&
+                "disabled:pointer-events-auto! disabled:cursor-progress!",
+            )}
           >
-            Добавить в корзину за {totalPrice + " \u20BD"}
+            {addLoading ? (
+              <span className="flex items-center gap-3">
+                Добавляем в корзину
+                <LoaderCircle
+                  size={22}
+                  className="animate-spin"
+                  aria-hidden="true"
+                />
+              </span>
+            ) : (
+              `Добавить в корзину за ${totalPrice + " \u20BD"}`
+            )}
           </Button>
         </div>
       </div>

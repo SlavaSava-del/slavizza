@@ -4,11 +4,15 @@ import { ArrowRight, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 
 import { cn } from "@/shared/lib/utils";
-import { Button } from "@/shared/ui";
+import { Button, Skeleton } from "@/shared/ui";
 
 import { CartContent } from "./cart-content";
 import { CartShell } from "./cart-shell";
-import { useGetQuantity, useGetTotalAmount } from "@/entities/cart";
+import {
+  useCartLoading,
+  useGetQuantity,
+  useGetTotalAmount,
+} from "@/entities/cart";
 
 interface CartButtonProps {
   className?: string;
@@ -17,6 +21,7 @@ interface CartButtonProps {
 export function CartButton({ className }: CartButtonProps) {
   const totalAmount = useGetTotalAmount();
   const quantity = useGetQuantity();
+  const fetchCartItemsLoading = useCartLoading("fetch");
   const [isOpenDrawer, setIsOpenDrawer] = useState(false);
 
   return (
@@ -26,12 +31,22 @@ export function CartButton({ className }: CartButtonProps) {
         className={cn("group relative", className)}
       >
         <b>
-          {totalAmount} {"\u20BD"}
+          {fetchCartItemsLoading ? (
+            <Skeleton className="w-6 h-5 rounded-[6px]" />
+          ) : (
+            `${totalAmount} \u20BD`
+          )}
         </b>
         <span className="h-full w-px bg-white/30 mx-3" />
         <div className="flex items-center gap-1 transition duration-300 group-hover:opacity-0">
           <ShoppingCart size={16} className="relative" strokeWidth={2} />
-          <b>{quantity}</b>
+          <b>
+            {fetchCartItemsLoading ? (
+              <Skeleton className="w-3 h-5 rounded-[6px]" />
+            ) : (
+              quantity
+            )}
+          </b>
         </div>
         <ArrowRight
           size={20}

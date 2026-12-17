@@ -29,7 +29,12 @@ export interface CartItemBeauty {
 }
 
 export interface CartState {
-  loading: boolean;
+  loading: {
+    fetch: boolean;
+    add: boolean;
+    updateQuantity: boolean;
+    remove: boolean;
+  };
   error: boolean;
   totalAmount: number;
   cartItems: CartItemBeauty[];

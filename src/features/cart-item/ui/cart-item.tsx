@@ -1,3 +1,5 @@
+"use client";
+
 import { Trash2Icon } from "lucide-react";
 
 import { cn } from "@/shared/lib/utils";
@@ -7,6 +9,7 @@ import { CartCountButton } from "./cart-count-button";
 import { CartItemImage } from "./cart-item-image";
 import { CartItemInfo } from "./cart-item-info";
 import { CartItemPrice } from "./cart-item-price";
+import { useCartLoading } from "@/entities/cart";
 
 interface Props extends CartItemProps {
   onClickCountButton: (type: "plus" | "minus") => void;
@@ -25,8 +28,16 @@ export function CartItem({
   onClickRemove,
   className,
 }: Props) {
+  const updateLoading = useCartLoading("updateQuantity");
+
   return (
-    <div className={cn("flex gap-6 p-5 bg-white rounded-3xl", className)}>
+    <div
+      className={cn(
+        "flex gap-6 p-5 bg-white rounded-3xl",
+        updateLoading && "cursor-progress",
+        className,
+      )}
+    >
       <CartItemImage src={imageUrl} name={name} />
 
       <div className="flex flex-col flex-1">
