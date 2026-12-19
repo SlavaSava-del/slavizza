@@ -4,9 +4,9 @@ export {
   fetchCartItems,
   removeCartItem,
   updateItemQuantity,
-  useGetCartItems,
-  useGetTotalAmount,
-  useGetQuantity,
   useCartLoading,
+  useGetCartItems,
+  useGetQuantity,
+  useGetTotalAmount,
 } from "./model/cart";
 export type { UserCart } from "./model/types";

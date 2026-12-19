@@ -1,6 +1,8 @@
-import { ArrowRight } from "lucide-react";
+"use client";
+
+import { ArrowRight, Trash2Icon } from "lucide-react";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import {
   fetchCartItems,
@@ -14,9 +16,12 @@ import { CartItem } from "@/features/cart-item";
 import { Button, Title } from "@/shared/ui";
 
 import { formatCartItemDetails } from "../lib/format-cart-item-details";
+import { getProductCountLabel } from "../lib/get-product-count-label";
 import { CartEmpty } from "./cart-empty";
+import { CartRemoveAll } from "./cart-remove-all";
 
 export function CartContent() {
+  const [isOpenModal, setIsOpenModal] = useState(false);
   const totalAmount = useGetTotalAmount();
   const cartItems = useGetCartItems();
   const quantity = useGetQuantity();
@@ -41,11 +46,25 @@ export function CartContent() {
 
   return (
     <div className="flex flex-col justify-between w-full h-full">
-      <Title
-        size="sm"
-        text={`${quantity} товара на ${totalAmount} \u20BD`}
-        className="font-bold p-4"
-      />
+      <div className="flex p-4 justify-between items-center">
+        <Title
+          size="sm"
+          text={`${getProductCountLabel(quantity)} на ${totalAmount} \u20BD`}
+          className="font-bold"
+        />
+
+        <button
+          className="group p-2 rounded-full transition-colors duration-200 hover:bg-primary/10"
+          type="button"
+          aria-label="Удалить все продукты из корзины"
+        >
+          <Trash2Icon
+            size={22}
+            onClick={() => setIsOpenModal(true)}
+            className="text-gray-400 transition-colors duration-200 cursor-pointer group-hover:text-primary"
+          />
+        </button>
+      </div>
 
       <div className="overflow-auto flex-1 flex flex-col gap-3 modal-scrollbar mx-3 pb-8">
         {cartItems.map((item) => (
@@ -90,6 +109,11 @@ export function CartContent() {
           </Button>
         </Link>
       </div>
+
+      <CartRemoveAll
+        isOpen={isOpenModal}
+        onCloseModal={() => setIsOpenModal(false)}
+      />
     </div>
   );
 }

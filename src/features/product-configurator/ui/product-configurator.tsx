@@ -1,5 +1,6 @@
 "use client";
 
+import { LoaderCircle } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -24,7 +25,6 @@ import { getProductSizeOptions } from "../lib/get-product-size-options";
 import { getSelectedProductVariant } from "../lib/get-selected-product-variant";
 import { useProductConfiguration } from "../model/use-product-configuration";
 import { AdditionalIngredientOption } from "./additional-ingredient-option";
-import { LoaderCircle } from "lucide-react";
 
 interface ProductConfiguratorProps {
   variants: ProductWithVariant[];

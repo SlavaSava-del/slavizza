@@ -3,16 +3,16 @@
 import { ArrowRight, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 
-import { cn } from "@/shared/lib/utils";
-import { Button, Skeleton } from "@/shared/ui";
-
-import { CartContent } from "./cart-content";
-import { CartShell } from "./cart-shell";
 import {
   useCartLoading,
   useGetQuantity,
   useGetTotalAmount,
 } from "@/entities/cart";
+import { cn } from "@/shared/lib/utils";
+import { Button, Skeleton } from "@/shared/ui";
+
+import { CartContent } from "./cart-content";
+import { CartShell } from "./cart-shell";
 
 interface CartButtonProps {
   className?: string;
