@@ -193,8 +193,7 @@ export async function DELETE(request: NextRequest) {
     .returning({
       id: cart.id,
       userId: cart.userId,
-      createdAt: cart.createdAt,
-      updatedAt: cart.updatedAt,
+      totalAmount: cart.totalAmount,
     });
 
   const [, [updatedCart]] = await db.batch([deleteItems, updateCart]);
@@ -206,5 +205,5 @@ export async function DELETE(request: NextRequest) {
     );
   }
 
-  return NextResponse.json({ ...updatedCart, totalAmount: 0, cartItems: [] });
+  return NextResponse.json({ ...updatedCart, cartItems: [] });
 }

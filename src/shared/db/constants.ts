@@ -1,7 +1,7 @@
 import {
   CartInsert,
   CartItemInsert,
-  CartItemsToIngredientsDataInsert,
+  CartItemsToIngredientsInsert,
   CategoriesInsert,
   IngredientsInsert,
   ProductsInsert,
@@ -25,7 +25,7 @@ export const cartItemsData: CartItemInsert[] = [
   { cartId: 1, productVariantId: 6, quantity: 1 },
 ];
 
-export const cartItemsToIngredientsData: CartItemsToIngredientsDataInsert[] = [
+export const cartItemsToIngredientsData: CartItemsToIngredientsInsert[] = [
   { cartItemId: 1, ingredientId: 2 },
   { cartItemId: 1, ingredientId: 3 },
   { cartItemId: 1, ingredientId: 4 },

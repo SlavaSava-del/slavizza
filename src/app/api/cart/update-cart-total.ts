@@ -6,9 +6,7 @@ import { cart } from "@/shared/db/schema";
 
 import { getCart } from "./get-cart";
 
-export async function updateCartTotal(
-  token: string,
-): Promise<Omit<UserCart, "token"> | null> {
+export async function updateCartTotal(token: string): Promise<UserCart | null> {
   const userCart = await getCart(token);
 
   if (!userCart) {

@@ -17,8 +17,6 @@ export type CartItem = typeof cartItem.$inferSelect;
 export type CartItemsToIngredients = typeof cartItemsToIngredients.$inferSelect;
 export type User = typeof user.$inferSelect;
 export type Cart = typeof cart.$inferSelect;
-export type CartItemsToIngredientsData =
-  typeof cartItemsToIngredients.$inferSelect;
 
 export type ProductsInsert = typeof products.$inferInsert;
 export type CategoriesInsert = typeof categories.$inferInsert;
@@ -29,5 +27,3 @@ export type CartItemsToIngredientsInsert =
   typeof cartItemsToIngredients.$inferInsert;
 export type UserInsert = typeof user.$inferInsert;
 export type CartInsert = typeof cart.$inferInsert;
-export type CartItemsToIngredientsDataInsert =
-  typeof cartItemsToIngredients.$inferInsert;

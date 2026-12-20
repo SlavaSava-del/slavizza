@@ -1,8 +1,8 @@
-import { CartItemBeauty, UserCart } from "../model/types";
+import { CartItemSummary, UserCart } from "../model/types";
 import { calculateProductPrice } from "./calculate-product-price";
 
 interface ReturnPrepareCartSummary {
-  cartItems: CartItemBeauty[];
+  cartItems: CartItemSummary[];
   totalAmount: number;
 }
 

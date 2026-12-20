@@ -6,16 +6,22 @@ interface ProductVariantWithProduct extends ProductVariant {
   product: Product;
 }
 
-export interface UserCartItem extends CartItem {
+export interface UserCartItem extends Omit<
+  CartItem,
+  "createdAt" | "updatedAt"
+> {
   ingredients: Ingredient[];
   productVariant: ProductVariantWithProduct;
 }
 
-export interface UserCart extends Cart {
+export interface UserCart extends Omit<
+  Cart,
+  "token" | "createdAt" | "updatedAt"
+> {
   cartItems: UserCartItem[];
 }
 
-export interface CartItemBeauty {
+export interface CartItemSummary {
   id: number;
   quantity: number;
   name: string;
@@ -25,7 +31,7 @@ export interface CartItemBeauty {
   sizeUnit: string;
   pizzaType: string | null;
   weight: number | null;
-  ingredients: Omit<Ingredient, "imageUrl">[];
+  ingredients: Ingredient[];
 }
 
 export interface CartState {
@@ -36,7 +42,7 @@ export interface CartState {
   };
   error: boolean;
   totalAmount: number;
-  cartItems: CartItemBeauty[];
+  cartItems: CartItemSummary[];
 
   fetchCartItems: () => Promise<void>;
   updateItemQuantity: (id: number, quantity: number) => Promise<void>;

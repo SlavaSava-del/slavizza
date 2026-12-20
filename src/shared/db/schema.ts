@@ -1,6 +1,8 @@
-import { defineRelations } from "drizzle-orm";
+import { defineRelations, sql } from "drizzle-orm";
 import {
   boolean,
+  check,
+  index,
   integer,
   pgTable,
   primaryKey,
@@ -86,39 +88,50 @@ export const ingredients = pgTable("ingredients", {
     .$onUpdate(() => new Date()),
 });
 
-export const cart = pgTable("cart", {
-  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
-  userId: integer("user_id")
-    .unique()
-    .references(() => user.id),
-  token: varchar("token").unique().notNull(),
-  totalAmount: integer("total_amount").notNull().default(0),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
-  updatedAt: timestamp("updated_at", { withTimezone: true })
-    .notNull()
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-});
+export const cart = pgTable(
+  "cart",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    userId: integer("user_id")
+      .unique()
+      .references(() => user.id),
+    token: varchar("token").unique().notNull(),
+    totalAmount: integer("total_amount").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [check("cart_total_amount_check", sql`${t.totalAmount} >= 0`)],
+);
 
-export const cartItem = pgTable("cart_item", {
-  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
-  cartId: integer("cart_id")
-    .notNull()
-    .references(() => cart.id),
-  productVariantId: integer("product_variant_id")
-    .notNull()
-    .references(() => productVariants.id),
-  quantity: integer("quantity").notNull().default(1),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
-  updatedAt: timestamp("updated_at", { withTimezone: true })
-    .notNull()
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-});
+export const cartItem = pgTable(
+  "cart_item",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    cartId: integer("cart_id")
+      .notNull()
+      .references(() => cart.id),
+    productVariantId: integer("product_variant_id")
+      .notNull()
+      .references(() => productVariants.id),
+    quantity: integer("quantity").notNull().default(1),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (t) => [
+    check("cart_item_quantity_check", sql`${t.quantity} BETWEEN 1 AND 99`),
+    index("cart_item_cart_variant_idx").on(t.cartId, t.productVariantId),
+  ],
+);
 
 export const cartItemsToIngredients = pgTable(
   "cart_items_to_ingredients",
@@ -189,6 +202,7 @@ export const relations = defineRelations(
       cart: r.one.cart({
         from: r.cartItem.cartId,
         to: r.cart.id,
+        optional: false,
       }),
     },
 
