@@ -1,6 +1,7 @@
 export { calculateProductPrice } from "./lib/calculate-product-price";
 export {
   addToCart,
+  clearCartItems,
   fetchCartItems,
   removeCartItem,
   updateItemQuantity,

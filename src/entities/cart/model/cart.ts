@@ -2,6 +2,7 @@ import { create, StateCreator } from "zustand";
 
 import { addCartItem } from "../api/add-cart-item";
 import { changeItemQuantity } from "../api/change-item-quantity";
+import { clearCart } from "../api/clear-cart";
 import { deleteItem } from "../api/delete-item";
 import { fetchCart } from "../api/fetch-cart";
 import { prepareCartSummary } from "../lib/prepare-cart-summary";
@@ -28,7 +29,13 @@ const cartStore: StateCreator<CartState> = (set) => {
   }
 
   return {
-    loading: { fetch: false, updateQuantity: false, add: false, remove: false },
+    loading: {
+      fetch: false,
+      updateQuantity: false,
+      add: false,
+      remove: false,
+      clearCart: false,
+    },
     error: false,
     cartItems: [],
     totalAmount: 0,
@@ -45,6 +52,8 @@ const cartStore: StateCreator<CartState> = (set) => {
 
     removeCartItem: async (itemId: number) =>
       runCartRequest("remove", () => deleteItem(itemId)),
+
+    clearCartItems: async () => runCartRequest("clearCart", clearCart),
   };
 };
 
@@ -67,3 +76,4 @@ export const addToCart = (values: CreateCartItem) =>
   useCartStore.getState().addCartItem(values);
 export const removeCartItem = (itemId: number) =>
   useCartStore.getState().removeCartItem(itemId);
+export const clearCartItems = () => useCartStore.getState().clearCartItems();

@@ -1,7 +1,8 @@
 "use client";
 
-import { X } from "lucide-react";
+import { LoaderCircle, X } from "lucide-react";
 
+import { clearCartItems, useCartLoading } from "@/entities/cart";
 import { cn } from "@/shared/lib/utils";
 import { Button, Title } from "@/shared/ui";
 
@@ -11,6 +12,8 @@ interface CartRemoveAllProps {
 }
 
 export function CartRemoveAll({ isOpen, onCloseModal }: CartRemoveAllProps) {
+  const cartClearLoading = useCartLoading("clearCart");
+
   return (
     <div inert={!isOpen}>
       <div
@@ -47,7 +50,27 @@ export function CartRemoveAll({ isOpen, onCloseModal }: CartRemoveAllProps) {
           </button>
         </div>
 
-        <Button className="font-bold text-lg h-12">Очистить корзину</Button>
+        <Button
+          disabled={cartClearLoading}
+          onClick={async () => {
+            await clearCartItems();
+            onCloseModal();
+          }}
+          className={cn("font-bold text-lg h-12 disabled:bg-primary")}
+        >
+          {cartClearLoading ? (
+            <span className="flex items-center gap-2">
+              Очищаем корзину
+              <LoaderCircle
+                aria-hidden="true"
+                size={22}
+                className="animate-spin"
+              />
+            </span>
+          ) : (
+            "Очистить корзину"
+          )}
+        </Button>
         <Button
           onClick={onCloseModal}
           variant="outline"

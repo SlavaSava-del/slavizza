@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { CreateCartItem } from "@/entities/cart/model/types";
 import { db } from "@/shared/db";
 import {
+  cart,
   cartItem,
   cartItemsToIngredients,
   ingredients,
@@ -164,4 +165,46 @@ export async function POST(request: NextRequest) {
   response.cookies.set("cart-token", userCart.token);
 
   return response;
+}
+
+export async function DELETE(request: NextRequest) {
+  const token = request.cookies.get("cart-token")?.value;
+
+  if (!token) {
+    return NextResponse.json(
+      { error: "Не удалось найти корзину" },
+      { status: 404 },
+    );
+  }
+
+  const currentCartIds = db
+    .select({ id: cart.id })
+    .from(cart)
+    .where(eq(cart.token, token));
+
+  const deleteItems = db
+    .delete(cartItem)
+    .where(inArray(cartItem.cartId, currentCartIds));
+
+  const updateCart = db
+    .update(cart)
+    .set({ totalAmount: 0 })
+    .where(eq(cart.token, token))
+    .returning({
+      id: cart.id,
+      userId: cart.userId,
+      createdAt: cart.createdAt,
+      updatedAt: cart.updatedAt,
+    });
+
+  const [, [updatedCart]] = await db.batch([deleteItems, updateCart]);
+
+  if (!updatedCart) {
+    return NextResponse.json(
+      { error: "Не удалось найти корзину" },
+      { status: 404 },
+    );
+  }
+
+  return NextResponse.json({ ...updatedCart, totalAmount: 0, cartItems: [] });
 }

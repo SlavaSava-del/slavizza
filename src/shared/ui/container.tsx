@@ -1,5 +1,6 @@
-import { cn } from "cn";
 import { ReactNode } from "react";
+
+import { cn } from "@/shared/lib/utils";
 
 interface ContainerProps {
   className?: string;

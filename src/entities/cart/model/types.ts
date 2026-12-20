@@ -34,6 +34,7 @@ export interface CartState {
     add: boolean;
     updateQuantity: boolean;
     remove: boolean;
+    clearCart: boolean;
   };
   error: boolean;
   totalAmount: number;
@@ -43,6 +44,7 @@ export interface CartState {
   updateItemQuantity: (id: number, quantity: number) => Promise<void>;
   addCartItem: (values: CreateCartItem) => Promise<void>;
   removeCartItem: (id: number) => Promise<void>;
+  clearCartItems: () => Promise<void>;
 }
 
 export interface CreateCartItem {

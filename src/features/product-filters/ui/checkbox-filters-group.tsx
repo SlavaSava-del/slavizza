@@ -1,8 +1,8 @@
 "use client";
 
-import { cn } from "cn";
 import { useState } from "react";
 
+import { cn } from "@/shared/lib/utils";
 import { Input } from "@/shared/ui";
 
 import { CheckboxFiltersSkeleton } from "./checkbox-filters-skeleton";
