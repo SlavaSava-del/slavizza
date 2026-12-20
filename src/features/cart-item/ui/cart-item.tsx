@@ -2,7 +2,6 @@
 
 import { X } from "lucide-react";
 
-import { useCartLoading } from "@/entities/cart";
 import { cn } from "@/shared/lib/utils";
 
 import { CartItemProps } from "../model/types";
@@ -23,21 +22,13 @@ export function CartItem({
   name,
   price,
   quantity,
-  disabled,
   onClickCountButton,
   onClickRemove,
   className,
 }: Props) {
-  const updateLoading = useCartLoading("updateQuantity");
-  const removeLoading = useCartLoading("remove");
-
   return (
     <div
-      className={cn(
-        "relative flex gap-6 p-5 bg-white rounded-3xl",
-        updateLoading && "cursor-progress",
-        className,
-      )}
+      className={cn("relative flex gap-6 p-5 bg-white rounded-3xl", className)}
     >
       <CartItemImage src={imageUrl} name={name} />
 
@@ -59,7 +50,6 @@ export function CartItem({
         className="group absolute top-4 right-5 p-1 rounded-full transition-colors duration-200 hover:bg-primary/10"
         type="button"
         aria-label="Удалить продукт из корзины"
-        disabled={removeLoading}
       >
         <X
           onClick={onClickRemove}

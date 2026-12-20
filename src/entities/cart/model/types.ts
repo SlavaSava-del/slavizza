@@ -32,8 +32,6 @@ export interface CartState {
   loading: {
     fetch: boolean;
     add: boolean;
-    updateQuantity: boolean;
-    remove: boolean;
     clearCart: boolean;
   };
   error: boolean;

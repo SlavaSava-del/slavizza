@@ -10,13 +10,17 @@ import { CartState, CreateCartItem, UserCart } from "./types";
 
 const cartStore: StateCreator<CartState> = (set) => {
   async function runCartRequest(
-    operation: keyof CartState["loading"],
     request: () => Promise<UserCart | null>,
+    operation?: keyof CartState["loading"],
   ) {
-    set((state) => ({
-      loading: { ...state.loading, [operation]: true },
-      error: false,
-    }));
+    set((state) =>
+      operation
+        ? {
+            loading: { ...state.loading, [operation]: true },
+            error: false,
+          }
+        : { error: false },
+    );
 
     try {
       const data = await request();
@@ -24,36 +28,36 @@ const cartStore: StateCreator<CartState> = (set) => {
     } catch {
       set({ error: true });
     } finally {
-      set((state) => ({ loading: { ...state.loading, [operation]: false } }));
+      set((state) =>
+        operation
+          ? { loading: { ...state.loading, [operation]: false } }
+          : { loading: { ...state.loading } },
+      );
     }
   }
 
   return {
     loading: {
       fetch: false,
-      updateQuantity: false,
-      add: false,
-      remove: false,
       clearCart: false,
+      add: false,
     },
     error: false,
     cartItems: [],
     totalAmount: 0,
 
-    fetchCartItems: async () => runCartRequest("fetch", fetchCart),
-
-    updateItemQuantity: async (itemId: number, quantity: number) =>
-      runCartRequest("updateQuantity", () =>
-        changeItemQuantity(itemId, quantity),
-      ),
+    fetchCartItems: async () => runCartRequest(fetchCart, "fetch"),
 
     addCartItem: async (values: CreateCartItem) =>
-      runCartRequest("add", () => addCartItem(values)),
+      runCartRequest(() => addCartItem(values), "add"),
+
+    clearCartItems: async () => runCartRequest(clearCart, "clearCart"),
+
+    updateItemQuantity: async (itemId: number, quantity: number) =>
+      runCartRequest(() => changeItemQuantity(itemId, quantity)),
 
     removeCartItem: async (itemId: number) =>
-      runCartRequest("remove", () => deleteItem(itemId)),
-
-    clearCartItems: async () => runCartRequest("clearCart", clearCart),
+      runCartRequest(() => deleteItem(itemId)),
   };
 };
 
