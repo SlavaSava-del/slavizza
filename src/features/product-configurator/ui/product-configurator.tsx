@@ -19,7 +19,7 @@ import {
   VariantSelector,
 } from "@/shared/ui";
 
-import { calculateProductPrice } from "../lib/calculate-product-price";
+import { calculateConfiguredProductPrice } from "../lib/calculate-configured-product-price";
 import { getAvailablePizzaTypes } from "../lib/get-available-pizza-types";
 import { getProductSizeOptions } from "../lib/get-product-size-options";
 import { getSelectedProductVariant } from "../lib/get-selected-product-variant";
@@ -96,7 +96,7 @@ export function ProductConfigurator({
     selectedProductVariant.weight,
   );
 
-  const totalPrice = calculateProductPrice(
+  const totalPrice = calculateConfiguredProductPrice(
     selectedProductVariant.price,
     ingredients,
     selectedIngredientIds,

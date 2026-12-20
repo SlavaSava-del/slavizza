@@ -1,14 +1,8 @@
-import { CartItemSummary, UserCart } from "../model/types";
-import { calculateProductPrice } from "./calculate-product-price";
+import { calculateProductPrice } from "@/shared/lib/calculate-product-price";
 
-interface ReturnPrepareCartSummary {
-  cartItems: CartItemSummary[];
-  totalAmount: number;
-}
+import { CartSummary, UserCart } from "../model/types";
 
-export function prepareCartSummary(
-  cart: UserCart | null,
-): ReturnPrepareCartSummary {
+export function prepareCartSummary(cart: UserCart | null): CartSummary {
   if (cart === null) {
     return {
       cartItems: [],

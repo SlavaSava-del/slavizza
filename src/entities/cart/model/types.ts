@@ -34,15 +34,18 @@ export interface CartItemSummary {
   ingredients: Ingredient[];
 }
 
-export interface CartState {
+export interface CartSummary {
+  cartItems: CartItemSummary[];
+  totalAmount: number;
+}
+
+export interface CartState extends CartSummary {
   loading: {
     fetch: boolean;
     add: boolean;
     clearCart: boolean;
   };
   error: boolean;
-  totalAmount: number;
-  cartItems: CartItemSummary[];
 
   fetchCartItems: () => Promise<void>;
   updateItemQuantity: (id: number, quantity: number) => Promise<void>;

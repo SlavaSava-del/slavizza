@@ -1,6 +1,8 @@
+import "server-only";
+
 import { eq } from "drizzle-orm";
 
-import { calculateProductPrice, UserCart } from "@/entities/cart";
+import { calculateCartTotal, type UserCart } from "@/entities/cart";
 import { db } from "@/shared/db";
 import { cart } from "@/shared/db/schema";
 
@@ -13,16 +15,7 @@ export async function updateCartTotal(token: string): Promise<UserCart | null> {
     return null;
   }
 
-  const totalAmount = userCart.cartItems.reduce((acc, item) => {
-    return (
-      acc +
-      calculateProductPrice(
-        item.productVariant.price,
-        item.ingredients,
-        item.quantity,
-      )
-    );
-  }, 0);
+  const totalAmount = calculateCartTotal(userCart.cartItems);
 
   await db.update(cart).set({ totalAmount }).where(eq(cart.id, userCart.id));
 

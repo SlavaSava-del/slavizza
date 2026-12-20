@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { calculateProductPrice } from "./calculate-product-price";
+import { calculateConfiguredProductPrice } from "./calculate-configured-product-price";
 
-describe("calculate-product-price", () => {
+describe("calculate-configured-product-price", () => {
   const ingredients = [
     { id: 1, price: 100 },
     { id: 2, price: 50 },
@@ -10,16 +10,20 @@ describe("calculate-product-price", () => {
   ];
 
   it("возвращает базовую цену без выбранных добавок", () => {
-    expect(calculateProductPrice(500, ingredients, new Set())).toBe(500);
+    expect(calculateConfiguredProductPrice(500, ingredients, new Set())).toBe(
+      500,
+    );
   });
 
   it("прибавляет цену только выбранных товаров", () => {
-    expect(calculateProductPrice(500, ingredients, new Set([1, 2]))).toBe(650);
+    expect(
+      calculateConfiguredProductPrice(500, ingredients, new Set([1, 2])),
+    ).toBe(650);
   });
 
   it("пропускает неизвестный id добавки", () => {
-    expect(calculateProductPrice(500, ingredients, new Set([3, 999]))).toBe(
-      570,
-    );
+    expect(
+      calculateConfiguredProductPrice(500, ingredients, new Set([3, 999])),
+    ).toBe(570);
   });
 });

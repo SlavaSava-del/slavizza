@@ -26,10 +26,11 @@ export async function getCart(token: string): Promise<UserCart | undefined> {
               updatedAt: false,
             },
             with: {
-              product: true,
-              columns: {
-                createdAt: false,
-                updatedAt: false,
+              product: {
+                columns: {
+                  createdAt: false,
+                  updatedAt: false,
+                },
               },
             },
           },

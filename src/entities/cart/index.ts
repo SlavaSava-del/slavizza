@@ -1,4 +1,4 @@
-export { calculateProductPrice } from "./lib/calculate-product-price";
+export { calculateCartTotal } from "./lib/calculate-cart-total";
 export {
   addToCart,
   clearCartItems,
