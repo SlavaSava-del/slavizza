@@ -13,26 +13,28 @@ const cartStore: StateCreator<CartState> = (set) => {
     request: () => Promise<UserCart | null>,
     operation?: keyof CartState["loading"],
   ) {
-    set((state) =>
-      operation
-        ? {
-            loading: { ...state.loading, [operation]: true },
-            error: false,
-          }
-        : { error: false },
-    );
+    if (operation) {
+      set((state) => ({
+        loading: { ...state.loading, [operation]: true },
+        error: false,
+      }));
+    } else {
+      set({ error: false });
+    }
 
     try {
       const data = await request();
       set(prepareCartSummary(data));
+
+      return true;
     } catch {
       set({ error: true });
+
+      return false;
     } finally {
-      set((state) =>
-        operation
-          ? { loading: { ...state.loading, [operation]: false } }
-          : { loading: { ...state.loading } },
-      );
+      if (operation) {
+        set((state) => ({ loading: { ...state.loading, [operation]: false } }));
+      }
     }
   }
 

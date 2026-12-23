@@ -17,7 +17,15 @@ export async function updateCartTotal(token: string): Promise<UserCart | null> {
 
   const totalAmount = calculateCartTotal(userCart.cartItems);
 
-  await db.update(cart).set({ totalAmount }).where(eq(cart.id, userCart.id));
+  const [updatedCart] = await db
+    .update(cart)
+    .set({ totalAmount })
+    .where(eq(cart.id, userCart.id))
+    .returning({ id: cart.id });
+
+  if (!updatedCart) {
+    return null;
+  }
 
   return { ...userCart, totalAmount };
 }

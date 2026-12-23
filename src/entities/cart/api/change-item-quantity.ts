@@ -3,7 +3,7 @@ import { UserCart } from "../model/types";
 export async function changeItemQuantity(
   itemId: number,
   quantity: number,
-): Promise<UserCart | null> {
+): Promise<UserCart> {
   const response = await fetch(`/api/cart/${itemId}`, {
     body: JSON.stringify({ quantity }),
     method: "PATCH",

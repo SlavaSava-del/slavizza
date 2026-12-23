@@ -15,6 +15,9 @@ export function CountIconButton({
 }: CountIconButtonProps) {
   return (
     <Button
+      aria-label={
+        type === "plus" ? "Увеличить количество" : "Уменьшить количество"
+      }
       variant="outline"
       disabled={disabled}
       onClick={onClick}

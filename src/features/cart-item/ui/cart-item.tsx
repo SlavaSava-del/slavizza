@@ -47,12 +47,13 @@ export function CartItem({
       </div>
 
       <button
-        className="group absolute top-4 right-5 p-1 rounded-full transition-colors duration-200 hover:bg-primary/10"
-        type="button"
         aria-label="Удалить продукт из корзины"
+        type="button"
+        onClick={onClickRemove}
+        className="group absolute top-4 right-5 p-1 rounded-full transition-colors duration-200 hover:bg-primary/10"
       >
         <X
-          onClick={onClickRemove}
+          aria-hidden={true}
           size={22}
           className="text-gray-400 transition-colors duration-200 cursor-pointer group-hover:text-primary"
         />

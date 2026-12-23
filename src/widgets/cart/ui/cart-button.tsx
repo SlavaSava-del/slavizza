@@ -1,9 +1,10 @@
 "use client";
 
 import { ArrowRight, ShoppingCart } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
+  fetchCartItems,
   useCartLoading,
   useGetQuantity,
   useGetTotalAmount,
@@ -12,6 +13,7 @@ import { cn } from "@/shared/lib/utils";
 import { Button, Skeleton } from "@/shared/ui";
 
 import { CartContent } from "./cart-content";
+import { CartRemoveAll } from "./cart-remove-all";
 import { CartShell } from "./cart-shell";
 
 interface CartButtonProps {
@@ -19,10 +21,42 @@ interface CartButtonProps {
 }
 
 export function CartButton({ className }: CartButtonProps) {
+  const [isOpenClearModal, setIsOpenClearModal] = useState(false);
   const totalAmount = useGetTotalAmount();
   const quantity = useGetQuantity();
   const fetchCartItemsLoading = useCartLoading("fetch");
+  const isClearing = useCartLoading("clearCart");
   const [isOpenDrawer, setIsOpenDrawer] = useState(false);
+
+  useEffect(() => {
+    void fetchCartItems();
+  }, []);
+
+  useEffect(() => {
+    if (!isOpenDrawer) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") {
+        return;
+      }
+
+      if (isOpenClearModal) {
+        if (!isClearing) {
+          setIsOpenClearModal(false);
+        }
+
+        return;
+      }
+
+      setIsOpenDrawer(false);
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpenDrawer, isOpenClearModal, isClearing]);
 
   return (
     <>
@@ -54,9 +88,20 @@ export function CartButton({ className }: CartButtonProps) {
         />
       </Button>
 
-      <CartShell isOpen={isOpenDrawer} setIsOpen={setIsOpenDrawer}>
-        <CartContent />
+      <CartShell
+        isOpen={isOpenDrawer}
+        onClose={() => {
+          setIsOpenDrawer(false);
+          setIsOpenClearModal(false);
+        }}
+      >
+        <CartContent onOpenClearModal={() => setIsOpenClearModal(true)} />
       </CartShell>
+
+      <CartRemoveAll
+        isOpen={isOpenDrawer && isOpenClearModal}
+        onCloseModal={() => setIsOpenClearModal(false)}
+      />
     </>
   );
 }

@@ -47,11 +47,11 @@ export interface CartState extends CartSummary {
   };
   error: boolean;
 
-  fetchCartItems: () => Promise<void>;
-  updateItemQuantity: (id: number, quantity: number) => Promise<void>;
-  addCartItem: (values: CreateCartItem) => Promise<void>;
-  removeCartItem: (id: number) => Promise<void>;
-  clearCartItems: () => Promise<void>;
+  fetchCartItems: () => Promise<boolean>;
+  updateItemQuantity: (id: number, quantity: number) => Promise<boolean>;
+  addCartItem: (values: CreateCartItem) => Promise<boolean>;
+  removeCartItem: (id: number) => Promise<boolean>;
+  clearCartItems: () => Promise<boolean>;
 }
 
 export interface CreateCartItem {

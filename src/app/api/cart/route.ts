@@ -1,7 +1,6 @@
 import { and, eq, inArray, lt, sql } from "drizzle-orm";
 import { NextRequest, NextResponse } from "next/server";
 
-import { CreateCartItem } from "@/entities/cart/model/types";
 import { db } from "@/shared/db";
 import {
   cart,
@@ -13,34 +12,7 @@ import {
 import { findOrCreateCart } from "./find-or-create-cart";
 import { getCart } from "./get-cart";
 import { updateCartTotal } from "./update-cart-total";
-
-function isDatabaseId(value: unknown): value is number {
-  return (
-    typeof value === "number" &&
-    Number.isInteger(value) &&
-    value >= 1 &&
-    value <= 2_147_483_647
-  );
-}
-
-function isCreateCartItem(value: unknown): value is CreateCartItem {
-  if (
-    typeof value !== "object" ||
-    value === null ||
-    !("productVariantId" in value) ||
-    !("ingredients" in value)
-  ) {
-    return false;
-  }
-
-  const { productVariantId, ingredients } = value;
-
-  return (
-    isDatabaseId(productVariantId) &&
-    Array.isArray(ingredients) &&
-    ingredients.every(isDatabaseId)
-  );
-}
+import { isCreateCartItem } from "./validate-cart-request";
 
 export async function GET(request: NextRequest) {
   const token = request.cookies.get("cart-token")?.value;
@@ -55,7 +27,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const body: unknown = await request.json();
+  const body: unknown = await request.json().catch(() => null);
 
   if (!isCreateCartItem(body)) {
     return NextResponse.json(
@@ -112,6 +84,9 @@ export async function POST(request: NextRequest) {
   const userCart = await findOrCreateCart(token);
 
   const candidates = await db.query.cartItem.findMany({
+    columns: {
+      id: true,
+    },
     where: {
       cartId: userCart.id,
       productVariantId: body.productVariantId,
@@ -152,17 +127,48 @@ export async function POST(request: NextRequest) {
       .values({ cartId: userCart.id, productVariantId: body.productVariantId })
       .returning({ cartItemId: cartItem.id });
 
-    for (const id of selectedIngredients) {
-      await db
-        .insert(cartItemsToIngredients)
-        .values({ cartItemId: newCartItem.cartItemId, ingredientId: id });
+    if (!newCartItem) {
+      return NextResponse.json(
+        { error: "Не удалось добавить товар в корзину" },
+        { status: 500 },
+      );
+    }
+
+    if (selectedIngredients.size > 0) {
+      try {
+        await db.insert(cartItemsToIngredients).values(
+          [...selectedIngredients].map((ingredientId) => ({
+            cartItemId: newCartItem.cartItemId,
+            ingredientId,
+          })),
+        );
+      } catch (error) {
+        await db
+          .delete(cartItem)
+          .where(eq(cartItem.id, newCartItem.cartItemId));
+
+        throw error;
+      }
     }
   }
 
   const updatedUserCart = await updateCartTotal(userCart.token);
 
+  if (!updatedUserCart) {
+    return NextResponse.json(
+      { error: "Не удалось найти корзину" },
+      { status: 404 },
+    );
+  }
+
   const response = NextResponse.json(updatedUserCart);
-  response.cookies.set("cart-token", userCart.token);
+  response.cookies.set("cart-token", userCart.token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 60,
+  });
 
   return response;
 }

@@ -2,10 +2,8 @@
 
 import { ArrowRight, Trash2Icon } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
 import {
-  fetchCartItems,
   removeCartItem,
   updateItemQuantity,
   useGetCartItems,
@@ -18,17 +16,15 @@ import { Button, Title } from "@/shared/ui";
 import { formatCartItemDetails } from "../lib/format-cart-item-details";
 import { getProductCountLabel } from "../lib/get-product-count-label";
 import { CartEmpty } from "./cart-empty";
-import { CartRemoveAll } from "./cart-remove-all";
 
-export function CartContent() {
-  const [isOpenModal, setIsOpenModal] = useState(false);
+interface CartContentProps {
+  onOpenClearModal: () => void;
+}
+
+export function CartContent({ onOpenClearModal }: CartContentProps) {
   const totalAmount = useGetTotalAmount();
   const cartItems = useGetCartItems();
   const quantity = useGetQuantity();
-
-  useEffect(() => {
-    void fetchCartItems();
-  }, []);
 
   if (!cartItems.length) {
     return <CartEmpty />;
@@ -54,13 +50,14 @@ export function CartContent() {
         />
 
         <button
-          className="group p-2 rounded-full transition-colors duration-200 hover:bg-primary/10"
           type="button"
           aria-label="Удалить все продукты из корзины"
+          className="group p-2 rounded-full transition-colors duration-200 hover:bg-primary/10"
+          onClick={onOpenClearModal}
         >
           <Trash2Icon
+            aria-hidden={true}
             size={22}
-            onClick={() => setIsOpenModal(true)}
             className="text-gray-400 transition-colors duration-200 cursor-pointer group-hover:text-primary"
           />
         </button>
@@ -69,7 +66,6 @@ export function CartContent() {
       <div className="overflow-auto flex-1 flex flex-col gap-3 modal-scrollbar mx-3 pb-8">
         {cartItems.map((item) => (
           <CartItem
-            id={item.id}
             key={item.id}
             details={formatCartItemDetails(
               item.size,
@@ -109,11 +105,6 @@ export function CartContent() {
           </Button>
         </Link>
       </div>
-
-      <CartRemoveAll
-        isOpen={isOpenModal}
-        onCloseModal={() => setIsOpenModal(false)}
-      />
     </div>
   );
 }

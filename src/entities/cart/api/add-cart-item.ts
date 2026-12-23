@@ -1,8 +1,6 @@
 import type { CreateCartItem, UserCart } from "../model/types";
 
-export async function addCartItem(
-  values: CreateCartItem,
-): Promise<UserCart | null> {
+export async function addCartItem(values: CreateCartItem): Promise<UserCart> {
   const response = await fetch(`/api/cart`, {
     body: JSON.stringify(values),
     method: "POST",

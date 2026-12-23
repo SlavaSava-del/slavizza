@@ -1,6 +1,6 @@
 import type { UserCart } from "../model/types";
 
-export async function deleteItem(id: number): Promise<UserCart | null> {
+export async function deleteItem(id: number): Promise<UserCart> {
   const response = await fetch(`/api/cart/${id}`, { method: "DELETE" });
 
   if (!response.ok) {

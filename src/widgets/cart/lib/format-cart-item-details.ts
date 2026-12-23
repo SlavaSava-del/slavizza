@@ -8,10 +8,14 @@ export function formatCartItemDetails(
   weight: number | null,
   ingredients: Pick<Ingredient, "name">[],
 ) {
-  return (
-    formatProductVariantDetails(size, sizeUnit, pizzaType, weight) +
-    (ingredients.length > 0
-      ? ` + ${ingredients.map((item) => item.name.toLowerCase()).join(", ")}`
-      : "")
+  const productDetails = formatProductVariantDetails(
+    size,
+    sizeUnit,
+    pizzaType,
+    weight,
   );
+
+  const ingredientDetails = ingredients.map((item) => item.name.toLowerCase());
+
+  return { productDetails, ingredientDetails };
 }

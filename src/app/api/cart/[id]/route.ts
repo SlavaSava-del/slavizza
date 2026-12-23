@@ -3,38 +3,20 @@ import { type NextRequest, NextResponse } from "next/server";
 
 import { db } from "@/shared/db";
 import { cart, cartItem } from "@/shared/db/schema";
+import { parseDatabaseId } from "@/shared/lib/database-id";
 
 import { updateCartTotal } from "../update-cart-total";
-
-function isUpdateQuantityBody(value: unknown): value is { quantity: number } {
-  if (typeof value !== "object" || value === null || !("quantity" in value)) {
-    return false;
-  }
-
-  const { quantity } = value;
-
-  return (
-    typeof quantity === "number" &&
-    Number.isInteger(quantity) &&
-    quantity >= 1 &&
-    quantity <= 99
-  );
-}
+import { isUpdateQuantityBody } from "../validate-cart-request";
 
 export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const itemId = Number(id);
-  const body: unknown = await request.json();
+  const itemId = parseDatabaseId(id);
+  const body: unknown = await request.json().catch(() => null);
 
-  if (
-    !isUpdateQuantityBody(body) ||
-    !/^\d+$/.test(id) ||
-    itemId < 1 ||
-    itemId > 2_147_483_647
-  ) {
+  if (!isUpdateQuantityBody(body) || itemId === null) {
     return NextResponse.json(
       { error: "Неверное количество или ID" },
       { status: 400 },
@@ -66,7 +48,11 @@ export async function PATCH(
 
   const updatedCart = await updateCartTotal(token);
 
-  return NextResponse.json(updatedCart ?? null);
+  if (!updatedCart) {
+    return NextResponse.json({ error: "Корзина не найдена" }, { status: 404 });
+  }
+
+  return NextResponse.json(updatedCart);
 }
 
 export async function DELETE(
@@ -74,9 +60,9 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const itemId = Number(id);
+  const itemId = parseDatabaseId(id);
 
-  if (!/^\d+$/.test(id) || itemId < 1 || itemId > 2_147_483_647) {
+  if (itemId === null) {
     return NextResponse.json({ error: "Неверный ID" }, { status: 400 });
   }
 
@@ -104,5 +90,9 @@ export async function DELETE(
 
   const updatedCart = await updateCartTotal(token);
 
-  return NextResponse.json(updatedCart ?? null);
+  if (!updatedCart) {
+    return NextResponse.json({ error: "Корзина не найдена" }, { status: 404 });
+  }
+
+  return NextResponse.json(updatedCart);
 }

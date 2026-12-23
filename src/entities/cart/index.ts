@@ -10,4 +10,4 @@ export {
   useGetQuantity,
   useGetTotalAmount,
 } from "./model/cart";
-export type { UserCart } from "./model/types";
+export type { CreateCartItem,UserCart } from "./model/types";

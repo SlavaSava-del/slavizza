@@ -61,12 +61,14 @@ export function ProductConfigurator({
   }
 
   async function onAddCartItem(id: number, ingredientIds: Set<number>) {
-    await addToCart({
+    const added = await addToCart({
       productVariantId: id,
       ingredients: [...ingredientIds],
     });
 
-    router.push("/", { scroll: false });
+    if (added) {
+      router.push("/", { scroll: false });
+    }
   }
 
   const sizes = getProductSizeOptions(variants);
@@ -192,11 +194,7 @@ export function ProductConfigurator({
             onClick={() =>
               onAddCartItem(selectedProductVariant.id, selectedIngredientIds)
             }
-            className={cn(
-              "h-13.75 px-10 font-bold text-lg rounded-[18px] w-full disabled:bg-primary!",
-              addLoading &&
-                "disabled:pointer-events-auto! disabled:cursor-progress!",
-            )}
+            className="h-13.75 px-10 font-bold text-lg rounded-[18px] w-full disabled:bg-primary!"
           >
             {addLoading ? (
               <span className="flex items-center gap-3">
