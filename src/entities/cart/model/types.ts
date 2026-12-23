@@ -43,6 +43,8 @@ export interface CartState extends CartSummary {
   loading: {
     fetch: boolean;
     add: boolean;
+    remove: boolean;
+    updateQuantity: boolean;
     clearCart: boolean;
   };
   error: boolean;

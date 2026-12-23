@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowRight, Trash2Icon } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, LoaderCircle, Trash2Icon } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import {
   removeCartItem,
   updateItemQuantity,
+  useCartLoading,
   useGetCartItems,
   useGetQuantity,
   useGetTotalAmount,
@@ -22,9 +23,14 @@ interface CartContentProps {
 }
 
 export function CartContent({ onOpenClearModal }: CartContentProps) {
+  const router = useRouter();
   const totalAmount = useGetTotalAmount();
   const cartItems = useGetCartItems();
   const quantity = useGetQuantity();
+  const isRemovingItem = useCartLoading("remove");
+  const isUpdatingQuantity = useCartLoading("updateQuantity");
+
+  const isCartUpdating = isRemovingItem || isUpdatingQuantity;
 
   if (!cartItems.length) {
     return <CartEmpty />;
@@ -98,12 +104,26 @@ export function CartContent({ onOpenClearModal }: CartContentProps) {
           </span>
         </div>
 
-        <Link href={"/cart"}>
-          <Button type="submit" className="group w-full h-12 text-base">
-            Оформить заказ
-            <ArrowRight className="w-5 ml-1 transition-transform duration-200 group-hover:translate-x-1.5" />
-          </Button>
-        </Link>
+        <Button
+          disabled={isCartUpdating}
+          type="submit"
+          onClick={() => router.push("/cart")}
+          className="group w-full h-12 text-base disabled:bg-primary!"
+        >
+          Оформить заказ
+          {isCartUpdating ? (
+            <LoaderCircle
+              size={20}
+              className="ml-1 animate-spin"
+              aria-hidden="true"
+            />
+          ) : (
+            <ArrowRight
+              aria-hidden="true"
+              className="w-5 ml-1 transition-transform duration-200 group-hover:translate-x-1.5"
+            />
+          )}
+        </Button>
       </div>
     </div>
   );

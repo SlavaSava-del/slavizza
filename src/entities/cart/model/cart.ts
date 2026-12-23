@@ -11,16 +11,12 @@ import { CartState, CreateCartItem, UserCart } from "./types";
 const cartStore: StateCreator<CartState> = (set) => {
   async function runCartRequest(
     request: () => Promise<UserCart | null>,
-    operation?: keyof CartState["loading"],
+    operation: keyof CartState["loading"],
   ) {
-    if (operation) {
-      set((state) => ({
-        loading: { ...state.loading, [operation]: true },
-        error: false,
-      }));
-    } else {
-      set({ error: false });
-    }
+    set((state) => ({
+      loading: { ...state.loading, [operation]: true },
+      error: false,
+    }));
 
     try {
       const data = await request();
@@ -32,17 +28,17 @@ const cartStore: StateCreator<CartState> = (set) => {
 
       return false;
     } finally {
-      if (operation) {
-        set((state) => ({ loading: { ...state.loading, [operation]: false } }));
-      }
+      set((state) => ({ loading: { ...state.loading, [operation]: false } }));
     }
   }
 
   return {
     loading: {
       fetch: false,
-      clearCart: false,
       add: false,
+      updateQuantity: false,
+      remove: false,
+      clearCart: false,
     },
     error: false,
     cartItems: [],
@@ -56,10 +52,13 @@ const cartStore: StateCreator<CartState> = (set) => {
     clearCartItems: async () => runCartRequest(clearCart, "clearCart"),
 
     updateItemQuantity: async (itemId: number, quantity: number) =>
-      runCartRequest(() => changeItemQuantity(itemId, quantity)),
+      runCartRequest(
+        () => changeItemQuantity(itemId, quantity),
+        "updateQuantity",
+      ),
 
     removeCartItem: async (itemId: number) =>
-      runCartRequest(() => deleteItem(itemId)),
+      runCartRequest(() => deleteItem(itemId), "remove"),
   };
 };
 
