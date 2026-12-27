@@ -8,7 +8,7 @@ export const getIngredientFilterOptions = async (
 ): Promise<IngredientFilterOption[]> => {
   const response = await fetch("/api/main-ingredients", {
     signal,
-    cache: "force-cache",
+    cache: "no-cache",
   });
 
   if (!response.ok) {

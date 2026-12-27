@@ -35,10 +35,12 @@ export async function generateMetadata({
 
 export default async function ProductPage({ params }: ProductPageProps) {
   return (
-    <ProductModalShell>
-      <Suspense fallback={<ProductModalSkeleton />}>
-        <ProductModalContent params={params} />
-      </Suspense>
-    </ProductModalShell>
+    <Suspense fallback={null}>
+      <ProductModalShell>
+        <Suspense fallback={<ProductModalSkeleton />}>
+          <ProductModalContent params={params} />
+        </Suspense>
+      </ProductModalShell>
+    </Suspense>
   );
 }

@@ -10,9 +10,9 @@ describe("build-ingredient-filter-options", () => {
     ]);
 
     expect(result).toEqual([
-      { text: "Томаты", value: "1" },
-      { text: "Базилик", value: "2" },
-      { text: "Сыр", value: "3" },
+      { text: "Томаты", value: "томаты" },
+      { text: "Базилик", value: "базилик" },
+      { text: "Сыр", value: "сыр" },
     ]);
   });
 
@@ -23,7 +23,7 @@ describe("build-ingredient-filter-options", () => {
       { ingredients: ["       ", "", "сыр"] },
     ]);
 
-    expect(result).toEqual([{ text: "Сыр", value: "1" }]);
+    expect(result).toEqual([{ text: "Сыр", value: "сыр" }]);
   });
 
   it("возвращает пустой список, если товаров нет", () => {

@@ -15,8 +15,8 @@ export function buildIngredientFilterOptions(
     }
   }
 
-  return Array.from(names, (text, index) => ({
+  return Array.from(names, (text) => ({
     text,
-    value: String(index + 1),
+    value: text.toLocaleLowerCase(),
   }));
 }

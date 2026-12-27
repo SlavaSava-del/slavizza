@@ -3,7 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { X } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 import { useClickAway } from "react-use";
 
@@ -18,8 +18,9 @@ export function ProductModalShell({ children }: ProductModalShellProps) {
   const container = useRef<HTMLDivElement>(null);
   const background = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const searchParams = useSearchParams();
 
-  useClickAway(modal, () => router.push("/", { scroll: false }));
+  useClickAway(modal, closeModal);
 
   useGSAP(
     () => {
@@ -51,6 +52,18 @@ export function ProductModalShell({ children }: ProductModalShellProps) {
     };
   }, []);
 
+  function closeModal() {
+    const params = new URLSearchParams(searchParams.toString());
+
+    params.delete("size");
+    params.delete("type");
+    params.delete("ingredients");
+
+    const query = params.toString();
+
+    router.push(query ? `/?${query}` : "/", { scroll: false });
+  }
+
   return (
     <div ref={container}>
       <div ref={background} className="fixed inset-0 bg-black/50 z-30" />
@@ -67,7 +80,7 @@ export function ProductModalShell({ children }: ProductModalShellProps) {
         <button
           type="button"
           aria-label="Закрыть окно настройки товара"
-          onClick={() => router.push("/", { scroll: false })}
+          onClick={closeModal}
           className="absolute top-0.5 p-2 -right-17 bg-white transition-all duration-200 rounded-full hover:bg-[#F9FAFB] hover:-translate-y-0.5"
         >
           <X aria-hidden="true" color="#D1D5DB" size={35} strokeWidth={1.2} />

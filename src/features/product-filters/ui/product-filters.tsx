@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 import { Input, Slider, Title } from "@/shared/ui";
@@ -10,7 +10,6 @@ import { useProductFilters } from "../model/use-product-filters";
 import { CheckboxFiltersGroup } from "./checkbox-filters-group";
 
 export function ProductFilters() {
-  const router = useRouter();
   const pathname = usePathname();
 
   const { ingredients, isLoading } = useIngredientFilterOptions();
@@ -48,11 +47,11 @@ export function ProductFilters() {
       const query = params.toString();
       const url = query ? `${pathname}?${params.toString()}` : pathname;
 
-      router.replace(url, { scroll: false });
+      window.history.replaceState(null, "", url);
     }, 100);
 
     return () => clearTimeout(timeout);
-  }, [selectedIngredients, selectedFeatures, priceRange, pathname, router]);
+  }, [selectedIngredients, selectedFeatures, priceRange, pathname]);
 
   return (
     <>
@@ -62,6 +61,7 @@ export function ProductFilters() {
         title="Особенности"
         className="mt-5"
         items={[
+          { text: "Популярное", value: "hit" },
           { text: "Новинки", value: "new" },
           { text: "Суперцена", value: "superPrice" },
         ]}

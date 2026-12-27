@@ -1,3 +1,5 @@
+"use client";
+
 import { Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,6 +7,7 @@ import Link from "next/link";
 import { Button, Title } from "@/shared/ui";
 
 import type { ProductCardData } from "../model/types";
+import { useSearchParams } from "next/navigation";
 
 type ProductCardProps = Omit<
   ProductCardData,
@@ -23,6 +26,9 @@ export function ProductCard({
   isHit,
   isSuperPrice,
 }: ProductCardProps) {
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+
   const productBadge = isNew
     ? {
         src: "/slavizza-new.webp",
@@ -48,7 +54,7 @@ export function ProductCard({
 
   return (
     <Link
-      href={`/product/${id}`}
+      href={`/product/${id}${query ? `?${query}` : ""}`}
       scroll={false}
       className="group flex flex-col h-full relative"
     >
