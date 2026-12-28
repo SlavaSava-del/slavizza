@@ -107,7 +107,7 @@ export function CartContent({ onOpenClearModal }: CartContentProps) {
         <Button
           disabled={isCartUpdating}
           type="submit"
-          onClick={() => router.push("/cart")}
+          onClick={() => router.push("/checkout")}
           className="group w-full h-12 text-base disabled:bg-primary!"
         >
           Оформить заказ

@@ -12,9 +12,9 @@ import { cn } from "@/shared/lib/utils";
 import { Container } from "@/shared/ui";
 
 import { useCatalogGroup } from "../model/use-catalog-group";
+import { NotFoundProducts } from "./not-found-products";
 import { ProductsGroupList } from "./products-group-list";
 import { TopBar } from "./top-bar";
-import { NotFoundProducts } from "./not-found-products";
 
 interface CatalogProductsProps {
   categories: Category[];

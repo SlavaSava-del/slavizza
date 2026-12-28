@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+
 import type { Category } from "@/entities/category";
 import { cn } from "@/shared/lib/utils";
 
 import { useActiveCategoryId } from "../model/category";
-import { useSearchParams } from "next/navigation";
-import Link from "next/link";
 
 interface CategoriesListProps {
   categories: Category[];

@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
 import { Input, Slider, Title } from "@/shared/ui";
@@ -10,6 +10,7 @@ import { useProductFilters } from "../model/use-product-filters";
 import { CheckboxFiltersGroup } from "./checkbox-filters-group";
 
 export function ProductFilters() {
+  const searchParams = useSearchParams();
   const pathname = usePathname();
 
   const { ingredients, isLoading } = useIngredientFilterOptions();
@@ -23,35 +24,55 @@ export function ProductFilters() {
   } = useProductFilters();
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (pathname !== "/") {
+      return;
+    }
 
     const timeout = setTimeout(() => {
-      const params = new URLSearchParams();
+      const params = new URLSearchParams(searchParams.toString());
 
       if (priceRange.priceFrom !== 0) {
         params.set("priceFrom", String(priceRange.priceFrom));
+      } else {
+        params.delete("priceFrom");
       }
 
       if (priceRange.priceTo !== 1000) {
         params.set("priceTo", String(priceRange.priceTo));
+      } else {
+        params.delete("priceTo");
       }
 
       if (selectedFeatures.size > 0) {
         params.set("selectedFeatures", [...selectedFeatures].join(","));
+      } else {
+        params.delete("selectedFeatures");
       }
 
       if (selectedIngredients.size > 0) {
         params.set("selectedIngredients", [...selectedIngredients].join(","));
+      } else {
+        params.delete("selectedIngredients");
       }
 
       const query = params.toString();
-      const url = query ? `${pathname}?${params.toString()}` : pathname;
+      const url = query ? `/?${query}` : "/";
+
+      if (query === searchParams.toString()) {
+        return;
+      }
 
       window.history.replaceState(null, "", url);
     }, 100);
 
     return () => clearTimeout(timeout);
-  }, [selectedIngredients, selectedFeatures, priceRange, pathname]);
+  }, [
+    selectedIngredients,
+    selectedFeatures,
+    priceRange,
+    searchParams,
+    pathname,
+  ]);
 
   return (
     <>

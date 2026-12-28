@@ -3,11 +3,11 @@
 import { Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 import { Button, Title } from "@/shared/ui";
 
 import type { ProductCardData } from "../model/types";
-import { useSearchParams } from "next/navigation";
 
 type ProductCardProps = Omit<
   ProductCardData,
