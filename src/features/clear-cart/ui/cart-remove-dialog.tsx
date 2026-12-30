@@ -1,17 +1,21 @@
 "use client";
 
 import { LoaderCircle, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import { clearCartItems, useCartLoading } from "@/entities/cart";
 import { cn } from "@/shared/lib/utils";
 import { Button, Title } from "@/shared/ui";
 
-interface CartRemoveAllProps {
+interface CartRemoveDialogProps {
   isOpen: boolean;
   onCloseModal: () => void;
 }
 
-export function CartRemoveAll({ isOpen, onCloseModal }: CartRemoveAllProps) {
+export function CartRemoveDialog({
+  isOpen,
+  onCloseModal,
+}: CartRemoveDialogProps) {
   const cartClearLoading = useCartLoading("clearCart");
 
   return (

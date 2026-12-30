@@ -6,10 +6,16 @@ import { CartItemDetails } from "../model/types";
 interface CartItemInfoProps {
   name: string;
   details: CartItemDetails;
+  isCheckout?: boolean;
   className?: string;
 }
 
-export function CartItemInfo({ name, details, className }: CartItemInfoProps) {
+export function CartItemInfo({
+  name,
+  details,
+  isCheckout = false,
+  className,
+}: CartItemInfoProps) {
   return (
     <div className={cn("", className)}>
       <div className="flex items-center justify-between mb-1">
@@ -17,7 +23,9 @@ export function CartItemInfo({ name, details, className }: CartItemInfoProps) {
       </div>
 
       {details && (
-        <div className="text-xs text-gray-400 w-[90%]">
+        <div
+          className={cn("text-xs text-gray-400 w-[90%]", isCheckout && "w-1/2")}
+        >
           <p>{details.productDetails}</p>
 
           {details.ingredientDetails.length > 0 && (

@@ -13,8 +13,8 @@ import { cn } from "@/shared/lib/utils";
 import { Button, Skeleton } from "@/shared/ui";
 
 import { CartContent } from "./cart-content";
-import { CartRemoveAll } from "./cart-remove-all";
 import { CartShell } from "./cart-shell";
+import { CartRemoveDialog } from "@/features/clear-cart";
 
 interface CartButtonProps {
   className?: string;
@@ -98,7 +98,7 @@ export function CartButton({ className }: CartButtonProps) {
         <CartContent onOpenClearModal={() => setIsOpenClearModal(true)} />
       </CartShell>
 
-      <CartRemoveAll
+      <CartRemoveDialog
         isOpen={isOpenDrawer && isOpenClearModal}
         onCloseModal={() => setIsOpenClearModal(false)}
       />

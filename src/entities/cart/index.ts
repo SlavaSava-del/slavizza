@@ -1,4 +1,5 @@
 export { calculateCartTotal } from "./lib/calculate-cart-total";
+export { clickCountButton } from "./lib/click-count-button";
 export {
   addToCart,
   clearCartItems,
@@ -10,4 +11,4 @@ export {
   useGetQuantity,
   useGetTotalAmount,
 } from "./model/cart";
-export type { CreateCartItem,UserCart } from "./model/types";
+export type { CreateCartItem, UserCart } from "./model/types";

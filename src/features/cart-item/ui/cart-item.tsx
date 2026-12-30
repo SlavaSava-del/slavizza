@@ -13,6 +13,7 @@ import { CartItemPrice } from "./cart-item-price";
 interface Props extends CartItemProps {
   onClickCountButton: (type: "plus" | "minus") => void;
   onClickRemove: () => void;
+  isCheckout?: boolean;
   className?: string;
 }
 
@@ -24,23 +25,35 @@ export function CartItem({
   quantity,
   onClickCountButton,
   onClickRemove,
+  isCheckout = false,
   className,
 }: Props) {
   return (
     <div
-      className={cn("relative flex gap-6 p-5 bg-white rounded-3xl", className)}
+      className={cn(
+        "relative flex gap-6 p-4 border-b last:border-none",
+        !isCheckout && "p-5 bg-white rounded-3xl border-none",
+        className,
+      )}
     >
       <CartItemImage src={imageUrl} name={name} />
 
-      <div className="flex flex-col flex-1">
-        <CartItemInfo name={name} details={details} />
+      <div
+        className={cn("flex flex-col flex-1", isCheckout && "justify-between")}
+      >
+        <CartItemInfo name={name} details={details} isCheckout={isCheckout} />
 
-        <hr className="my-3" />
+        {!isCheckout && <hr className="my-3" />}
 
-        <div className="flex items-center justify-between">
+        <div
+          className={cn(
+            "flex items-center justify-between",
+            isCheckout && "justify-end gap-8 mr-1 mb-1",
+          )}
+        >
           <CartCountButton onClick={onClickCountButton} value={quantity} />
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end w-18 gap-2">
             <CartItemPrice value={price} />
           </div>
         </div>
@@ -50,7 +63,10 @@ export function CartItem({
         aria-label="Удалить продукт из корзины"
         type="button"
         onClick={onClickRemove}
-        className="group absolute top-4 right-5 p-1 rounded-full transition-colors duration-200 hover:bg-primary/10"
+        className={cn(
+          "group absolute top-4 right-5 p-1 rounded-full transition-colors duration-200 hover:bg-primary/10",
+          isCheckout && "top-3 right-4",
+        )}
       >
         <X
           aria-hidden={true}
