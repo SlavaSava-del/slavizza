@@ -16,9 +16,9 @@ import {
   CartItemSkeleton,
   formatCartItemDetails,
 } from "@/features/cart-item";
+import { CartRemoveDialog } from "@/features/clear-cart";
 import { cn } from "@/shared/lib/utils";
 import { WhiteBlock } from "@/shared/ui/white-block";
-import { CartRemoveDialog } from "@/features/clear-cart";
 
 interface CheckoutCartProps {
   className?: string;

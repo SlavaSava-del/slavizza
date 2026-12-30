@@ -1,7 +1,6 @@
 "use client";
 
 import { LoaderCircle, X } from "lucide-react";
-import { useRouter } from "next/navigation";
 
 import { clearCartItems, useCartLoading } from "@/entities/cart";
 import { cn } from "@/shared/lib/utils";

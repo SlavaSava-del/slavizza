@@ -9,12 +9,12 @@ import {
   useGetQuantity,
   useGetTotalAmount,
 } from "@/entities/cart";
+import { CartRemoveDialog } from "@/features/clear-cart";
 import { cn } from "@/shared/lib/utils";
 import { Button, Skeleton } from "@/shared/ui";
 
 import { CartContent } from "./cart-content";
 import { CartShell } from "./cart-shell";
-import { CartRemoveDialog } from "@/features/clear-cart";
 
 interface CartButtonProps {
   className?: string;

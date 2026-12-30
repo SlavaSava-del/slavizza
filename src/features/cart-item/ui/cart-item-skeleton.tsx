@@ -1,6 +1,7 @@
-import { Skeleton } from "@/shared/ui";
-import { cn } from "@/shared/lib/utils";
 import Image from "next/image";
+
+import { cn } from "@/shared/lib/utils";
+import { Skeleton } from "@/shared/ui";
 
 interface CheckoutCartSkeletonProps {
   isCheckout?: boolean;
