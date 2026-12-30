@@ -8,13 +8,18 @@ import { cn } from "@/shared/lib/utils";
 import { Button, Container } from "@/shared/ui";
 
 interface HeaderProps {
-  cartAction: ReactNode;
+  isCheckout?: boolean;
+  cartAction?: ReactNode;
   className?: string;
 }
 
-export function Header({ cartAction, className }: HeaderProps) {
+export function Header({
+  isCheckout = false,
+  cartAction,
+  className,
+}: HeaderProps) {
   return (
-    <header className={cn("border border-b", className)}>
+    <header className={cn("border-b", className)}>
       <Container className="flex items-center justify-between py-5">
         <Link href={"/"}>
           <Image
@@ -27,9 +32,11 @@ export function Header({ cartAction, className }: HeaderProps) {
           />
         </Link>
 
-        <div className="mx-10 flex-1">
-          <SearchInput />
-        </div>
+        {!isCheckout && (
+          <div className="mx-10 flex-1">
+            <SearchInput />
+          </div>
+        )}
 
         <div className="flex items-center gap-3">
           <Button variant="outline" className={"flex items-center gap-1"}>
@@ -37,7 +44,7 @@ export function Header({ cartAction, className }: HeaderProps) {
             Войти
           </Button>
 
-          {cartAction}
+          {!isCheckout && cartAction}
         </div>
       </Container>
     </header>
