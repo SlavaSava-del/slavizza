@@ -11,4 +11,4 @@ export {
   useGetQuantity,
   useGetTotalAmount,
 } from "./model/cart";
-export type { CreateCartItem, UserCart } from "./model/types";
+export type { CartItemSummary,CreateCartItem, UserCart } from "./model/types";

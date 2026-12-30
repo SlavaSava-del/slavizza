@@ -37,7 +37,7 @@ export function CartContent({ onOpenClearModal }: CartContentProps) {
   const isCartUpdating =
     isRemovingItem || isUpdatingQuantity || isFetchingCartItems;
 
-  if (!cartItems.length) {
+  if (!isFetchingCartItems && cartItems.length === 0) {
     return <CartEmpty />;
   }
 

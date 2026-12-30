@@ -65,7 +65,7 @@ export function CartItem({
         onClick={onClickRemove}
         className={cn(
           "group absolute top-4 right-5 p-1 rounded-full transition-colors duration-200 hover:bg-primary/10",
-          isCheckout && "top-3 right-4",
+          isCheckout && "top-2 right-4",
         )}
       >
         <X

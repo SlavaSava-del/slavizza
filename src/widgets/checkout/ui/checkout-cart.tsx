@@ -1,15 +1,12 @@
 "use client";
 
 import { Trash2Icon } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import {
+  type CartItemSummary,
   clickCountButton,
-  fetchCartItems,
   removeCartItem,
-  useCartLoading,
-  useGetCartItems,
 } from "@/entities/cart";
 import {
   CartItem,
@@ -21,45 +18,17 @@ import { cn } from "@/shared/lib/utils";
 import { WhiteBlock } from "@/shared/ui/white-block";
 
 interface CheckoutCartProps {
+  isLoading: boolean;
+  cartItems: CartItemSummary[];
   className?: string;
 }
 
-export function CheckoutCart({ className }: CheckoutCartProps) {
-  const cartItems = useGetCartItems();
+export function CheckoutCart({
+  isLoading,
+  cartItems,
+  className,
+}: CheckoutCartProps) {
   const [isOpenClearModal, setIsOpenClearModal] = useState(false);
-  const isFetchingCartItems = useCartLoading("fetch");
-  const router = useRouter();
-  const [loadStatus, setLoadStatus] = useState<"loading" | "ready" | "error">(
-    "loading",
-  );
-
-  useEffect(() => {
-    let canceled = false;
-
-    async function loadCart() {
-      const success = await fetchCartItems();
-
-      if (!canceled) {
-        setLoadStatus(success ? "ready" : "error");
-      }
-    }
-
-    void loadCart();
-
-    return () => {
-      canceled = true;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (
-      loadStatus === "ready" &&
-      !isFetchingCartItems &&
-      cartItems.length === 0
-    ) {
-      router.replace("/");
-    }
-  }, [loadStatus, isFetchingCartItems, cartItems.length, router]);
 
   return (
     <WhiteBlock title="1. Корзина" className={cn("", className)}>
@@ -76,7 +45,7 @@ export function CheckoutCart({ className }: CheckoutCartProps) {
       </button>
 
       <div className="flex flex-col gap-5">
-        {isFetchingCartItems || loadStatus === "loading"
+        {isLoading
           ? Array.from({ length: 3 }, (_, i) => (
               <CartItemSkeleton key={i} isCheckout={true} />
             ))

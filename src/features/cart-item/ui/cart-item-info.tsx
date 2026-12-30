@@ -24,7 +24,10 @@ export function CartItemInfo({
 
       {details && (
         <div
-          className={cn("text-xs text-gray-400 w-[90%]", isCheckout && "w-1/2")}
+          className={cn(
+            "text-xs text-gray-400 w-[90%]",
+            isCheckout && "text-sm w-1/2",
+          )}
         >
           <p>{details.productDetails}</p>
 

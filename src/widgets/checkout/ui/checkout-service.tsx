@@ -1,16 +1,19 @@
 import { cn } from "@/shared/lib/utils";
+import { Skeleton } from "@/shared/ui";
 
-interface CheckoutDetailsOrderProps {
+interface CheckoutServiceProps {
   title: React.ReactNode;
   price: number;
+  isLoading: boolean;
   className?: string;
 }
 
-export function CheckoutDetailsOrder({
+export function CheckoutService({
   title,
   price,
+  isLoading,
   className,
-}: CheckoutDetailsOrderProps) {
+}: CheckoutServiceProps) {
   return (
     <div className={cn("flex", className)}>
       <div className="flex flex-1 text-lg text-neutral-500">
@@ -18,7 +21,11 @@ export function CheckoutDetailsOrder({
         <div className="flex-1 border-b border-dashed border-neutral-200 relative -top-1.5 mx-1" />
       </div>
 
-      <span className="font-bold text-lg">{`${price} \u20BD`}</span>
+      {isLoading ? (
+        <Skeleton className="rounded-[8px] h-5 w-12" />
+      ) : (
+        <span className="font-bold text-lg">{`${price} \u20BD`}</span>
+      )}
     </div>
   );
 }

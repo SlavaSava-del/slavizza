@@ -1,18 +1,67 @@
-import { ArrowRight, Package, Percent, Truck } from "lucide-react";
+"use client";
 
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+
+import {
+  fetchCartItems,
+  useCartLoading,
+  useGetCartItems,
+} from "@/entities/cart";
 import { cn } from "@/shared/lib/utils";
-import { Button, Input, Title } from "@/shared/ui";
+import { Input, Title } from "@/shared/ui";
 import { Textarea } from "@/shared/ui/textarea";
 import { WhiteBlock } from "@/shared/ui/white-block";
 
 import { CheckoutCart } from "./checkout-cart";
-import { CheckoutDetailsOrder } from "./checkout-details-order";
+import { CheckoutDetails } from "./checkout-details";
 
 interface CheckoutContentProps {
   className?: string;
 }
 
 export function CheckoutContent({ className }: CheckoutContentProps) {
+  const cartItems = useGetCartItems();
+  const isFetchingCartItems = useCartLoading("fetch");
+  const router = useRouter();
+  const [loadStatus, setLoadStatus] = useState<"loading" | "ready" | "error">(
+    "loading",
+  );
+
+  useEffect(() => {
+    let canceled = false;
+
+    async function loadCart() {
+      const success = await fetchCartItems();
+
+      if (!canceled) {
+        setLoadStatus(success ? "ready" : "error");
+      }
+    }
+
+    void loadCart();
+
+    return () => {
+      canceled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (
+      loadStatus === "ready" &&
+      !isFetchingCartItems &&
+      cartItems.length === 0
+    ) {
+      router.replace("/");
+    }
+  }, [loadStatus, isFetchingCartItems, cartItems.length, router]);
+
+  const isCartLoading = loadStatus === "loading" || isFetchingCartItems;
+
+  if (loadStatus === "ready" && cartItems.length === 0) {
+    return null;
+  }
+
   return (
     <div className={cn("mt-8", className)}>
       <Title
@@ -23,7 +72,7 @@ export function CheckoutContent({ className }: CheckoutContentProps) {
 
       <div className="flex gap-10 pb-20">
         <div className="flex flex-1 flex-col gap-10">
-          <CheckoutCart />
+          <CheckoutCart isLoading={isCartLoading} cartItems={cartItems} />
 
           <WhiteBlock title="2. Персональная информация">
             <div className="grid grid-cols-2 gap-5">
@@ -69,52 +118,7 @@ export function CheckoutContent({ className }: CheckoutContentProps) {
           </WhiteBlock>
         </div>
 
-        <WhiteBlock className="w-112.5 h-fit sticky top-8 py-2">
-          <div className="flex flex-col gap-1 px-8 py-6 border-b">
-            <span className="text-xl">Итого:</span>
-            <span className="text-4xl font-extrabold">{`3506 \u20BD`}</span>
-          </div>
-
-          <div className="flex flex-col px-8 py-6 gap-2 border-b">
-            <CheckoutDetailsOrder
-              title={
-                <div className="flex items-center">
-                  <Package size={20} className="text-neutral-300 mr-1.5" />
-                  Стоимость товаров
-                </div>
-              }
-              price={3006}
-            />
-            <CheckoutDetailsOrder
-              title={
-                <div className="flex items-center">
-                  <Percent size={20} className="text-neutral-300 mr-1.5" />
-                  Налоги
-                </div>
-              }
-              price={120}
-            />
-            <CheckoutDetailsOrder
-              title={
-                <div className="flex items-center">
-                  <Truck size={20} className="text-neutral-300 mr-1.5" />
-                  Доставка
-                </div>
-              }
-              price={289}
-            />
-          </div>
-
-          <div className="px-8 py-6">
-            <Button
-              type="button"
-              className="group w-full h-14 text-lg font-bold"
-            >
-              Перейти к оплате
-              <ArrowRight className="ml-1 w-5 mt-0.5 transition-transform duration-200 group-hover:translate-x-1" />
-            </Button>
-          </div>
-        </WhiteBlock>
+        <CheckoutDetails isLoading={isCartLoading} />
       </div>
     </div>
   );
