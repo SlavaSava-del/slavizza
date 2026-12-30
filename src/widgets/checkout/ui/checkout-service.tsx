@@ -1,9 +1,11 @@
 import { cn } from "@/shared/lib/utils";
 import { Skeleton } from "@/shared/ui";
+import { LucideIcon } from "lucide-react";
 
 interface CheckoutServiceProps {
-  title: React.ReactNode;
+  title: string;
   price: number;
+  icon: LucideIcon;
   isLoading: boolean;
   className?: string;
 }
@@ -11,13 +13,17 @@ interface CheckoutServiceProps {
 export function CheckoutService({
   title,
   price,
+  icon: Icon,
   isLoading,
   className,
 }: CheckoutServiceProps) {
   return (
     <div className={cn("flex", className)}>
       <div className="flex flex-1 text-lg text-neutral-500">
-        {title}:
+        <div className="flex items-center">
+          <Icon size={20} className="text-neutral-300 mr-1.5" />
+          {title}:
+        </div>
         <div className="flex-1 border-b border-dashed border-neutral-200 relative -top-1.5 mx-1" />
       </div>
 

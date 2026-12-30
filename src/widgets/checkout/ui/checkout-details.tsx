@@ -55,32 +55,20 @@ export function CheckoutDetails({
       <div className="flex flex-col px-8 py-6 gap-2 border-b">
         <CheckoutService
           isLoading={isLoading}
-          title={
-            <div className="flex items-center">
-              <Package size={20} className="text-neutral-300 mr-1.5" />
-              Стоимость корзины
-            </div>
-          }
+          title="Стоимость корзины"
+          icon={Package}
           price={totalAmount}
         />
         <CheckoutService
           isLoading={isLoading}
-          title={
-            <div className="flex items-center">
-              <Percent size={20} className="text-neutral-300 mr-1.5" />
-              Налоги
-            </div>
-          }
+          title="Налоги"
+          icon={Percent}
           price={vatPrice}
         />
         <CheckoutService
           isLoading={isLoading}
-          title={
-            <div className="flex items-center">
-              <Truck size={20} className="text-neutral-300 mr-1.5" />
-              Доставка
-            </div>
-          }
+          title="Доставка"
+          icon={Truck}
           price={DELIVERY_PRICE}
         />
       </div>
