@@ -16,10 +16,11 @@ export function CheckoutAddressForm({ className }: CheckoutAddressFormProps) {
           placeholder="Введите адрес"
         />
 
-        <Textarea
-          className="text-base"
-          placeholder="Комментарий к доставке"
-          rows={5}
+        <CheckoutInput
+          title="Комментарий к заказу"
+          name="comment"
+          placeholder="Укажите тут дополнительную информацию для курьера"
+          isTextarea={true}
         />
       </div>
     </WhiteBlock>

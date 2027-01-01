@@ -1,5 +1,5 @@
 import { cn } from "@/shared/lib/utils";
-import { Input } from "@/shared/ui";
+import { Input, Textarea } from "@/shared/ui";
 import { X } from "lucide-react";
 import type { HTMLInputTypeAttribute, Ref } from "react";
 import { useFormContext } from "react-hook-form";
@@ -10,6 +10,7 @@ interface CheckoutInputProps {
   name: keyof CheckoutFormValues;
   placeholder: string;
   type?: HTMLInputTypeAttribute;
+  isTextarea?: boolean;
   inputRef?: Ref<HTMLInputElement>;
   className?: string;
 }
@@ -20,6 +21,7 @@ export function CheckoutInput({
   placeholder,
   type = "text",
   inputRef,
+  isTextarea = false,
   className,
   ...props
 }: CheckoutInputProps) {
@@ -34,22 +36,39 @@ export function CheckoutInput({
   const errorText = errors[name]?.message as string;
 
   return (
-    <div className={cn("flex flex-col items-start h-26", className)}>
+    <div
+      className={cn(
+        "flex flex-col items-start h-26",
+        isTextarea && "h-full",
+        className,
+      )}
+    >
       <label htmlFor={name} className="font-bold text-base ml-2 mb-1">
         {title}
       </label>
 
       <div className="relative w-full">
-        <Input
-          id={name}
-          type={type}
-          className="text-base h-12"
-          placeholder={placeholder}
-          {...register(name)}
-          {...props}
-        />
+        {!isTextarea ? (
+          <Input
+            id={name}
+            type={type}
+            className="text-base h-12"
+            placeholder={placeholder}
+            {...register(name)}
+            {...props}
+          />
+        ) : (
+          <Textarea
+            id={name}
+            className="text-base"
+            placeholder={placeholder}
+            rows={5}
+            {...register(name)}
+            {...props}
+          />
+        )}
 
-        {value && (
+        {!isTextarea && value && (
           <button
             type="button"
             aria-label={`Очистить содержимое формы ${title}`}

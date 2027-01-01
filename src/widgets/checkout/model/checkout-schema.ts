@@ -9,7 +9,7 @@ export const checkoutSchema = z.object({
     .string()
     .min(1, { error: "Фамилия обязательна" })
     .min(2, { error: "Минимальная длина фамилии 2 символа" }),
-  email: z.email({ error: "Неправельно введен email" }),
+  email: z.email({ error: "Неправильно введен email" }),
   phone: z.string().min(10, { error: "Введите корректный номер телефона" }),
   address: z
     .string()
