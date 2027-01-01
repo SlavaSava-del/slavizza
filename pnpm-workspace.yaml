@@ -1,6 +1,6 @@
 allowBuilds:
   bcrypt: false
   bufferutil: true
-  core-js-pure: set this to true or false
+  core-js-pure: false
   esbuild: true
   unrs-resolver: true
