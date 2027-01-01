@@ -10,8 +10,7 @@ import {
 
 import { useCartLoading, useGetTotalAmount } from "@/entities/cart";
 import { cn } from "@/shared/lib/utils";
-import { Button, Skeleton } from "@/shared/ui";
-import { WhiteBlock } from "@/shared/ui/white-block";
+import { Button, Skeleton, WhiteBlock } from "@/shared/ui";
 
 import { CheckoutService } from "./checkout-service";
 
@@ -76,7 +75,7 @@ export function CheckoutDetails({
       <div className="px-8 py-6">
         <Button
           disabled={isPaymentDisabled}
-          type="button"
+          type="submit"
           className="group w-full h-14 text-lg font-bold disabled:bg-primary!"
         >
           Перейти к оплате

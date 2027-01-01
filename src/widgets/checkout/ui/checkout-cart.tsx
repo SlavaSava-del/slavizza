@@ -15,7 +15,7 @@ import {
 } from "@/features/cart-item";
 import { CartRemoveDialog } from "@/features/clear-cart";
 import { cn } from "@/shared/lib/utils";
-import { WhiteBlock } from "@/shared/ui/white-block";
+import { WhiteBlock } from "@/shared/ui";
 
 interface CheckoutCartProps {
   isLoading: boolean;

@@ -8,4 +8,6 @@ export { Select } from "./select";
 export { Skeleton } from "./skeleton";
 export { Slider } from "./slider";
 export { Title } from "./title";
+export { WhiteBlock } from "./white-block";
+export { Textarea } from "./textarea";
 export { type VariantOption, VariantSelector } from "./variant-selector";

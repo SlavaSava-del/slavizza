@@ -9,12 +9,15 @@ import {
   useGetCartItems,
 } from "@/entities/cart";
 import { cn } from "@/shared/lib/utils";
-import { Input, Title } from "@/shared/ui";
-import { Textarea } from "@/shared/ui/textarea";
-import { WhiteBlock } from "@/shared/ui/white-block";
+import { Title } from "@/shared/ui";
 
 import { CheckoutCart } from "./checkout-cart";
 import { CheckoutDetails } from "./checkout-details";
+import { CheckoutPersonalForm } from "./checkout-personal-form";
+import { FormProvider, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CheckoutFormValues, checkoutSchema } from "../model/checkout-schema";
+import { CheckoutAddressForm } from "./checkout-address-form";
 
 interface CheckoutContentProps {
   className?: string;
@@ -27,6 +30,18 @@ export function CheckoutContent({ className }: CheckoutContentProps) {
   const [loadStatus, setLoadStatus] = useState<"loading" | "ready" | "error">(
     "loading",
   );
+
+  const form = useForm({
+    resolver: zodResolver(checkoutSchema),
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      phone: "",
+      address: "",
+      comment: "",
+    },
+  });
 
   useEffect(() => {
     let canceled = false;
@@ -58,6 +73,10 @@ export function CheckoutContent({ className }: CheckoutContentProps) {
 
   const isCartLoading = loadStatus === "loading" || isFetchingCartItems;
 
+  const onSubmit = (data: CheckoutFormValues) => {
+    console.log(data);
+  };
+
   if (loadStatus === "ready" && cartItems.length === 0) {
     return null;
   }
@@ -70,56 +89,22 @@ export function CheckoutContent({ className }: CheckoutContentProps) {
         className="font-extrabold mb-5 ml-2"
       />
 
-      <div className="flex gap-10 pb-20">
-        <div className="flex flex-1 flex-col gap-10">
-          <CheckoutCart isLoading={isCartLoading} cartItems={cartItems} />
+      <FormProvider {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex gap-10 pb-20"
+        >
+          <div className="flex flex-1 flex-col gap-10">
+            <CheckoutCart isLoading={isCartLoading} cartItems={cartItems} />
 
-          <WhiteBlock title="2. Персональная информация">
-            <div className="grid grid-cols-2 gap-5">
-              <Input
-                name="firstName"
-                className="text-base"
-                placeholder="Введите имя"
-              />
-              <Input
-                name="lastName"
-                className="text-base"
-                placeholder="Введите фамилию"
-              />
-              <Input
-                name="email"
-                type="email"
-                className="text-base"
-                placeholder="Введите email"
-              />
-              <Input
-                name="phone"
-                type="tel"
-                className="text-base"
-                placeholder="Введите номер телефона"
-              />
-            </div>
-          </WhiteBlock>
+            <CheckoutPersonalForm />
 
-          <WhiteBlock title="3. Адрес доставки">
-            <div className="flex flex-col gap-5">
-              <Input
-                name="address"
-                className="text-base"
-                placeholder="Введите адрес"
-              />
+            <CheckoutAddressForm />
+          </div>
 
-              <Textarea
-                className="text-base"
-                placeholder="Комментарий к доставке"
-                rows={6}
-              />
-            </div>
-          </WhiteBlock>
-        </div>
-
-        <CheckoutDetails isLoading={isCartLoading} />
-      </div>
+          <CheckoutDetails isLoading={isCartLoading} />
+        </form>
+      </FormProvider>
     </div>
   );
 }
