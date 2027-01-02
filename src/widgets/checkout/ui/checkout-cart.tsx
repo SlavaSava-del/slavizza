@@ -7,6 +7,7 @@ import {
   type CartItemSummary,
   clickCountButton,
   removeCartItem,
+  useCartLoading,
 } from "@/entities/cart";
 import {
   CartItem,
@@ -29,6 +30,12 @@ export function CheckoutCart({
   className,
 }: CheckoutCartProps) {
   const [isOpenClearModal, setIsOpenClearModal] = useState(false);
+  const isRemovingItem = useCartLoading("remove");
+  const isUpdatingQuantity = useCartLoading("updateQuantity");
+  const isFetchingCartItems = useCartLoading("fetch");
+
+  const isCartUpdating =
+    isRemovingItem || isUpdatingQuantity || isFetchingCartItems;
 
   return (
     <WhiteBlock title="1. Корзина" className={cn("", className)}>
@@ -64,6 +71,7 @@ export function CheckoutCart({
                 name={item.name}
                 price={item.price}
                 quantity={item.quantity}
+                disabled={isCartUpdating}
                 onClickCountButton={(type: "plus" | "minus") =>
                   clickCountButton(item.id, item.quantity, type)
                 }

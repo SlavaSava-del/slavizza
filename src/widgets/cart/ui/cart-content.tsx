@@ -81,6 +81,7 @@ export function CartContent({ onOpenClearModal }: CartContentProps) {
                 name={item.name}
                 price={item.price}
                 quantity={item.quantity}
+                disabled={isCartUpdating}
                 onClickCountButton={(type: "plus" | "minus") =>
                   clickCountButton(item.id, item.quantity, type)
                 }

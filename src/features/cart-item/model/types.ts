@@ -4,6 +4,11 @@ export interface CartItemProps {
   name: string;
   price: number;
   quantity: number;
+  disabled: boolean;
+  onClickCountButton: (type: "plus" | "minus") => void;
+  onClickRemove: () => void;
+  isCheckout?: boolean;
+  className?: string;
 }
 
 export interface CartItemDetails {

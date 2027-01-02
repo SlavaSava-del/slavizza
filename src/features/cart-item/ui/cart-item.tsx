@@ -4,18 +4,11 @@ import { X } from "lucide-react";
 
 import { cn } from "@/shared/lib/utils";
 
-import { CartItemProps } from "../model/types";
+import type { CartItemProps } from "../model/types";
 import { CartCountButton } from "./cart-count-button";
 import { CartItemImage } from "./cart-item-image";
 import { CartItemInfo } from "./cart-item-info";
 import { CartItemPrice } from "./cart-item-price";
-
-interface Props extends CartItemProps {
-  onClickCountButton: (type: "plus" | "minus") => void;
-  onClickRemove: () => void;
-  isCheckout?: boolean;
-  className?: string;
-}
 
 export function CartItem({
   details,
@@ -25,9 +18,10 @@ export function CartItem({
   quantity,
   onClickCountButton,
   onClickRemove,
+  disabled,
   isCheckout = false,
   className,
-}: Props) {
+}: CartItemProps) {
   return (
     <div
       className={cn(
@@ -51,7 +45,11 @@ export function CartItem({
             isCheckout && "justify-end gap-8 mr-1 mb-1",
           )}
         >
-          <CartCountButton onClick={onClickCountButton} value={quantity} />
+          <CartCountButton
+            disabled={disabled}
+            onClick={onClickCountButton}
+            value={quantity}
+          />
 
           <div className="flex items-center justify-end w-18 gap-2">
             <CartItemPrice value={price} />
@@ -63,6 +61,7 @@ export function CartItem({
         aria-label="Удалить продукт из корзины"
         type="button"
         onClick={onClickRemove}
+        disabled={disabled}
         className={cn(
           "group absolute top-4 right-5 p-1 rounded-full transition-colors duration-200 hover:bg-primary/10",
           isCheckout && "top-2 right-4",
