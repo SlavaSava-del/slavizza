@@ -97,9 +97,10 @@ export function CheckoutContent({ className }: CheckoutContentProps) {
           <div className="flex flex-1 flex-col gap-10">
             <CheckoutCart isLoading={isCartLoading} cartItems={cartItems} />
 
-            <CheckoutPersonalForm />
-
-            <CheckoutAddressForm />
+            <fieldset disabled={isCartLoading} className="flex flex-col gap-10">
+              <CheckoutPersonalForm />
+              <CheckoutAddressForm />
+            </fieldset>
           </div>
 
           <CheckoutDetails isLoading={isCartLoading} />

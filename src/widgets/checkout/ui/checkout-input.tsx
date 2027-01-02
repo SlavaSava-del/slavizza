@@ -33,7 +33,7 @@ export function CheckoutInput({
   } = useFormContext<CheckoutFormValues>();
 
   const value = watch(name);
-  const errorText = errors[name]?.message as string;
+  const errorText = errors[name]?.message;
 
   return (
     <div
