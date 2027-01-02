@@ -1,10 +1,12 @@
 "use client";
 
-import { useController, useFormContext } from "react-hook-form";
-import { CheckoutFormValues } from "../model/checkout-schema";
-import { cn } from "@/shared/lib/utils";
-import { IMaskInput } from "react-imask";
 import { X } from "lucide-react";
+import { useController, useFormContext } from "react-hook-form";
+import { IMaskInput } from "react-imask";
+
+import { cn } from "@/shared/lib/utils";
+
+import { CheckoutFormValues } from "../model/checkout-schema";
 
 interface InputPhoneNumberProps {
   className?: string;

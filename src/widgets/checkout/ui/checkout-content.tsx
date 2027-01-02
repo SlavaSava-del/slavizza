@@ -1,7 +1,9 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { FormProvider, useForm } from "react-hook-form";
 
 import {
   fetchCartItems,
@@ -11,13 +13,11 @@ import {
 import { cn } from "@/shared/lib/utils";
 import { Title } from "@/shared/ui";
 
+import { CheckoutFormValues, checkoutSchema } from "../model/checkout-schema";
+import { CheckoutAddressForm } from "./checkout-address-form";
 import { CheckoutCart } from "./checkout-cart";
 import { CheckoutDetails } from "./checkout-details";
 import { CheckoutPersonalForm } from "./checkout-personal-form";
-import { FormProvider, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckoutFormValues, checkoutSchema } from "../model/checkout-schema";
-import { CheckoutAddressForm } from "./checkout-address-form";
 
 interface CheckoutContentProps {
   className?: string;

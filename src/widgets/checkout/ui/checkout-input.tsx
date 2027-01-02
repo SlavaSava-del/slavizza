@@ -1,8 +1,10 @@
+import { X } from "lucide-react";
+import type { HTMLInputTypeAttribute } from "react";
+import { useFormContext } from "react-hook-form";
+
 import { cn } from "@/shared/lib/utils";
 import { Input, Textarea } from "@/shared/ui";
-import { X } from "lucide-react";
-import type { HTMLInputTypeAttribute, Ref } from "react";
-import { useFormContext } from "react-hook-form";
+
 import type { CheckoutFormValues } from "../model/checkout-schema";
 
 interface CheckoutInputProps {
@@ -11,7 +13,6 @@ interface CheckoutInputProps {
   placeholder: string;
   type?: HTMLInputTypeAttribute;
   isTextarea?: boolean;
-  inputRef?: Ref<HTMLInputElement>;
   className?: string;
 }
 
@@ -20,7 +21,6 @@ export function CheckoutInput({
   name,
   placeholder,
   type = "text",
-  inputRef,
   isTextarea = false,
   className,
   ...props

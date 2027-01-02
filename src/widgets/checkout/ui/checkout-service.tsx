@@ -1,6 +1,7 @@
+import { LucideIcon } from "lucide-react";
+
 import { cn } from "@/shared/lib/utils";
 import { Skeleton } from "@/shared/ui";
-import { LucideIcon } from "lucide-react";
 
 interface CheckoutServiceProps {
   title: string;

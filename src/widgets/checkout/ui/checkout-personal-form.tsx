@@ -1,7 +1,8 @@
 import { cn } from "@/shared/lib/utils";
+import { WhiteBlock } from "@/shared/ui";
+
 import { CheckoutInput } from "./checkout-input";
 import { InputPhoneNumber } from "./input-phone-number";
-import { WhiteBlock } from "@/shared/ui";
 
 interface CheckoutPersonalInfoProps {
   className?: string;
